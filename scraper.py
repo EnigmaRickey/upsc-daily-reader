@@ -22,7 +22,7 @@ CONFIG = {
     )),
     "topic_tags": list(("h2",)),
     "subtopic_tags": list(("h3", "h4", "h5")),
-    "content_tags": list(("p", "li")),
+    "content_tags": list(("p", "li", "img")),
     "skip_faq_sections": True,
     "ignore_headings": list((
         "Trending", "Recent Post", "Archives by Date", "Related Posts",
@@ -49,6 +49,25 @@ MONTH_PATTERN = re.compile(
 )
 NEWS_SOURCE_PATTERN = re.compile(r"^News\s*:\s*", re.I)
 FAQ_Q_PATTERN = re.compile(r"^Q\d+\s*[:\.]", re.I)
+
+
+def extract_clean_img_url(img_tag):
+    src = (
+        img_tag.get("data-lazy-src")
+        or img_tag.get("data-src")
+        or img_tag.get("src")
+        or ""
+    ).strip()
+    if not src or src.startswith("data:image"):
+        return None
+    lower_src = src.lower()
+    if any(skip in lower_src for skip in ("logo", "icon", "avatar", "spinner", "banner", "whatsapp", "telegram")):
+        return None
+    if src.startswith("//"):
+        return "https:" + src
+    if src.startswith("/"):
+        return DOMAIN + src
+    return src if src.startswith("http") else None
 
 
 def find_latest_url(section_cfg):
@@ -82,7 +101,6 @@ def scrape_section(section_cfg):
         return dict(date=None, source_url=DOMAIN + section_cfg.get("path"), topics=list())
 
     art_res = requests.get(article_url, headers=HEADERS, timeout=15)
-    print(f"Fetched {section_cfg.get('key')}: {article_url} (HTTP {art_res.status_code}, {len(art_res.text)} bytes)")
     art_soup = BeautifulSoup(art_res.text, "html.parser")
 
     for noise in art_soup.find_all(list(("nav", "footer", "script", "style", "aside"))):
@@ -95,6 +113,13 @@ def scrape_section(section_cfg):
     all_tags = CONFIG.get("topic_tags") + CONFIG.get("subtopic_tags") + CONFIG.get("content_tags")
 
     for tag in root.find_all(all_tags):
+        if tag.name == "img":
+            if current_topic and not skip_block and not current_topic.get("image"):
+                img_url = extract_clean_img_url(tag)
+                if img_url:
+                    current_topic["image"] = img_url
+            continue
+
         if tag.name == "p" and tag.find_parent("li"):
             continue
 
@@ -120,7 +145,7 @@ def scrape_section(section_cfg):
                 continue
 
             skip_block = False
-            current_topic = dict(topic=text, items=list())
+            current_topic = dict(topic=text, image=None, items=list())
 
         elif current_topic and not skip_block:
             if CONFIG.get("skip_faq_sections") and (text.lower().endswith("faqs") or FAQ_Q_PATTERN.match(text)):
@@ -161,30 +186,6 @@ def main():
         prelims=scrape_section(sections[0]),
         mains=scrape_section(sections[1])
     )
-
-    if os.path.exists("data.json"):
-        try:
-            with open("data.json", "r", encoding="utf-8") as f:
-                old = json.load(f)
-            old_p = old.get("prelims", {})
-            old_m = old.get("mains", {})
-            new_p = output.get("prelims", {})
-            new_m = output.get("mains", {})
-            same_p = (
-                old_p.get("date") == new_p.get("date")
-                and len(old_p.get("topics", list())) == len(new_p.get("topics", list()))
-                and len(new_p.get("topics", list())) > 0
-            )
-            same_m = (
-                old_m.get("date") == new_m.get("date")
-                and len(old_m.get("topics", list())) == len(new_m.get("topics", list()))
-                and len(new_m.get("topics", list())) > 0
-            )
-            if same_p and same_m:
-                print("Already up to date.")
-                return
-        except Exception:
-            pass
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
