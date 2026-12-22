@@ -1,1 +1,357 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily UPSC Briefing · Prelims & Mains</title>
+  <script src="https://tailwindcss.com"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top right, #111a33 0%, #070a12 60%);
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(17, 24, 39, 0.85) 0%, rgba(11, 16, 28, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    }
+    .glass-card:hover { border-color: rgba(99, 102, 241, 0.3); }
+    .prelims-badge { background: rgba(99, 102, 241, 0.15); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.82em; }
+    .alert-badge { background: rgba(244, 63, 94, 0.15); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.3); padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.82em; }
+    .eco-badge { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); padding: 1px 6px; border-radius: 4px; font-weight: 600; font-size: 0.82em; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white font-sans text-slate-200">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
+
+    <header class="glass-card rounded-2xl p-6 sm:p-7 mb-6 relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-60 h-60 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-mono tracking-wider uppercase font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+              UPSC Daily Desk
+            </span>
+            <span id="sync-time" class="text-xs text-slate-500 font-mono">Syncing...</span>
+          </div>
+          <h1 id="date-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Daily Current Affairs Briefing</h1>
+          <p id="meta-info" class="text-xs text-slate-400 mt-1 flex items-center gap-3"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a href="#prelims-section" class="text-xs font-medium px-3 py-2 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/30 transition">
+            Prelims ↓
+          </a>
+          <a href="#mains-section" class="text-xs font-medium px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition">
+            Mains ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-slate-800/80">
+        <div class="flex items-center justify-between text-xs mb-2">
+          <span class="font-medium text-slate-400">Daily Syllabus Mastery (Prelims + Mains)</span>
+          <span id="progress-text" class="font-mono font-semibold text-indigo-300">0 of 0 read · 0%</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-slate-800/80 overflow-hidden p-0.5 border border-slate-700/40">
+          <div id="progress-bar" class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400 transition-all duration-300 w-0"></div>
+        </div>
+      </div>
+    </header>
+    <div class="space-y-3 mb-8">
+      <div class="relative">
+        <input id="search-input" type="text" placeholder="Search across Prelims & Mains (e.g. IUCN, Trade Deal, Article 21, RBI)..."
+          class="w-full pl-11 pr-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500/80 focus:ring-1 focus:ring-indigo-500/40 transition" />
+        <svg class="w-4 h-4 text-slate-500 absolute left-4 top-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 p-1 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-400">
+          <button onclick="setFilter('all')" id="tab-all" class="px-3 py-1.5 rounded-lg font-medium transition text-white bg-slate-800">All (<span id="cnt-all">0</span>)</button>
+          <button onclick="setFilter('unread')" id="tab-unread" class="px-3 py-1.5 rounded-lg font-medium transition hover:text-white">Unread (<span id="cnt-unread">0</span>)</button>
+          <button onclick="setFilter('starred')" id="tab-starred" class="px-3 py-1.5 rounded-lg font-medium transition hover:text-white">★ Saved (<span id="cnt-starred">0</span>)</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleAllCards(true)" class="px-3 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition">Expand All</button>
+          <button onclick="toggleAllCards(false)" class="px-3 py-1.5 rounded-lg bg-slate-900/60 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800 transition">Collapse All</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="prelims-section" class="mb-12">
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-indigo-500/20">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
+          <h2 class="text-lg font-extrabold tracking-wide uppercase text-indigo-300">Part I · Prelims Pointers</h2>
+          <span id="prelims-date-badge" class="text-xs font-mono text-slate-400"></span>
+        </div>
+        <a id="prelims-source" href="#" target="_blank" class="text-xs text-slate-400 hover:text-indigo-300 transition">Source ↗</a>
+      </div>
+      <div id="prelims-container" class="space-y-4"></div>
+    </section>
+
+    <section id="mains-section" class="mb-12">
+      <div class="flex items-center justify-between mb-4 pb-2 border-b border-amber-500/20">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h2 class="text-lg font-extrabold tracking-wide uppercase text-amber-300">Part II · Mains Current Affairs</h2>
+          <span id="mains-date-badge" class="text-xs font-mono text-slate-400"></span>
+        </div>
+        <a id="mains-source" href="#" target="_blank" class="text-xs text-slate-400 hover:text-amber-300 transition">Source ↗</a>
+      </div>
+      <div id="mains-container" class="space-y-4"></div>
+    </section>
+
+    <div id="empty-state" class="hidden text-center py-16 glass-card rounded-2xl border border-slate-800/80">
+      <div class="text-3xl mb-2">🎯</div>
+      <h3 class="text-base font-bold text-white">No matching pointers found</h3>
+      <p class="text-xs text-slate-400 mt-1">Try relaxing your search query or clear the active filter.</p>
+    </div>
+  </div>
+  <script>
+    let allItems = [];
+    let activeFilter = 'all';
+    const readSet = new Set(JSON.parse(localStorage.getItem('upsc_readTopics') || '[]'));
+    const starredSet = new Set(JSON.parse(localStorage.getItem('upsc_starredTopics') || '[]'));
+    const collapsedSet = new Set();
+
+    function highlightKeyFacts(text) {
+      if (!text) return '';
+      return text
+        .replace(/\b(Context|Why in News|In Context|Background):/gi, '<span class="prelims-badge">$1</span>')
+        .replace(/\b(Prelims Pointer|Prelims Trap|Key Point|Note|Crux|Challenges|Way Forward):/gi, '<span class="alert-badge">⚡ $1</span>')
+        .replace(/\b(IUCN Status|IUCN):/gi, '<span class="eco-badge">IUCN</span>')
+        .replace(/\b(Key Features|Constitutional Provisions|Mandate|Objectives|Significance):/gi, '<span class="prelims-badge">$1</span>');
+    }
+
+    function inferCategory(topicTitle, items) {
+      const fullText = (topicTitle + ' ' + items.map(i => i.text).join(' ')).toLowerCase();
+      if (/species|sanctuary|national park|iucn|forest|wetland|ramsar|biodiversity|wildlife|emission|climate/.test(fullText)) {
+        return { name: 'Environment & Ecology', color: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' };
+      }
+      if (/gdp|inflation|rbi|monetary|fiscal|repo|export|import|customs|fdi|sebi|tax|banking|trade/.test(fullText)) {
+        return { name: 'Economy', color: 'border-amber-500/30 text-amber-400 bg-amber-500/10' };
+      }
+      if (/constitution|amendment|article|supreme court|judgement|parliament|governor|fundamental right|bill|act/.test(fullText)) {
+        return { name: 'Polity & Governance', color: 'border-sky-500/30 text-sky-400 bg-sky-500/10' };
+      }
+      if (/missile|satellite|isro|drdo|ai|quantum|vaccine|pathogen|genome|telescope|nuclear/.test(fullText)) {
+        return { name: 'Science & Tech', color: 'border-purple-500/30 text-purple-400 bg-purple-500/10' };
+      }
+      if (/treaty|unsc|g20|bilateral|asean|wto|imf|summit|strait|corridor/.test(fullText)) {
+        return { name: 'International Relations', color: 'border-indigo-500/30 text-indigo-400 bg-indigo-500/10' };
+      }
+      return { name: 'General GS', color: 'border-slate-600/30 text-slate-400 bg-slate-800/40' };
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('Data file not found');
+        const data = await res.json();
+
+        const pTopics = (data.prelims?.topics || []).map((t, i) => ({ ...t, section: 'prelims', uid: `p-${i}` }));
+        const mTopics = (data.mains?.topics || []).map((t, i) => ({ ...t, section: 'mains', uid: `m-${i}` }));
+        allItems = [...pTopics, ...mTopics];
+
+        document.getElementById('date-title').textContent = data.prelims?.date || data.mains?.date || "Daily UPSC Briefing";
+        document.getElementById('sync-time').textContent = data.last_checked_ist ? `Synced: ${data.last_checked_ist}` : 'Live';
+        document.getElementById('meta-info').innerHTML = `<span><b>${pTopics.length}</b> Prelims Topics</span> <span>•</span> <span><b>${mTopics.length}</b> Mains Articles</span>`;
+
+        document.getElementById('prelims-date-badge').textContent = data.prelims?.date ? `(${data.prelims.date})` : '';
+        document.getElementById('mains-date-badge').textContent = data.mains?.date ? `(${data.mains.date})` : '';
+        document.getElementById('prelims-source').href = data.prelims?.source_url || '#';
+        document.getElementById('mains-source').href = data.mains?.source_url || '#';
+      } catch (e) {
+        document.getElementById('date-title').textContent = 'Waiting for first GitHub Action scrape...';
+      }
+      updateTelemetry();
+      applyFilters();
+    }
+
+    function toggleRead(index) {
+      const item = allItems[index];
+      if (!item) return;
+      if (readSet.has(item.topic)) readSet.delete(item.topic);
+      else readSet.add(item.topic);
+      localStorage.setItem('upsc_readTopics', JSON.stringify([...readSet]));
+      updateTelemetry();
+      applyFilters();
+    }
+
+    function toggleStar(index, event) {
+      event.stopPropagation();
+      const item = allItems[index];
+      if (!item) return;
+      if (starredSet.has(item.topic)) starredSet.delete(item.topic);
+      else starredSet.add(item.topic);
+      localStorage.setItem('upsc_starredTopics', JSON.stringify([...starredSet]));
+      updateTelemetry();
+      applyFilters();
+    }
+
+    function toggleCardCollapse(index) {
+      const item = allItems[index];
+      if (!item) return;
+      if (collapsedSet.has(item.topic)) collapsedSet.delete(item.topic);
+      else collapsedSet.add(item.topic);
+      applyFilters();
+    }
+
+    function toggleAllCards(expand) {
+      if (expand) collapsedSet.clear();
+      else allItems.forEach(t => collapsedSet.add(t.topic));
+      applyFilters();
+    }
+    function copyTopicMarkdown(index, btnEl) {
+      const t = allItems[index];
+      if (!t) return;
+      let md = `### [${t.section.toUpperCase()}] ${t.topic}\n`;
+      t.items.forEach(i => {
+        if (i.type === 'subheading') md += `\n**${i.text}**\n`;
+        else md += `- ${i.text}\n`;
+      });
+      navigator.clipboard.writeText(md).then(() => {
+        const oldHtml = btnEl.innerHTML;
+        btnEl.innerHTML = `<span class="text-emerald-400 text-[10px] font-bold">✓</span>`;
+        setTimeout(() => btnEl.innerHTML = oldHtml, 1500);
+      });
+    }
+
+    function setFilter(filter) {
+      activeFilter = filter;
+      ['all', 'unread', 'starred'].forEach(tab => {
+        const el = document.getElementById(`tab-${tab}`);
+        el.className = tab === filter
+          ? "px-3 py-1.5 rounded-lg font-medium transition text-white bg-slate-800 shadow-sm"
+          : "px-3 py-1.5 rounded-lg font-medium transition hover:text-white text-slate-400";
+      });
+      applyFilters();
+    }
+
+    function updateTelemetry() {
+      const total = allItems.length;
+      const readCount = allItems.filter(t => readSet.has(t.topic)).length;
+      const starredCount = allItems.filter(t => starredSet.has(t.topic)).length;
+      const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
+
+      document.getElementById('cnt-all').textContent = total;
+      document.getElementById('cnt-unread').textContent = total - readCount;
+      document.getElementById('cnt-starred').textContent = starredCount;
+      document.getElementById('progress-text').textContent = `${readCount} of ${total} read · ${pct}%`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderCardList(itemsWithIndex, containerId, accentColor) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = itemsWithIndex.map(({ item: t, globalIdx }, localIdx) => {
+        const isRead = readSet.has(t.topic);
+        const isStarred = starredSet.has(t.topic);
+        const isCollapsed = collapsedSet.has(t.topic);
+        const cat = inferCategory(t.topic, t.items);
+
+        const itemsHtml = t.items.map(sub => {
+          if (sub.type === 'subheading') {
+            return `
+              <div class="flex items-center gap-2 mt-4 mb-2">
+                <span class="w-1 h-3.5 rounded-full ${accentColor}"></span>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 font-mono">${sub.text}</h3>
+              </div>`;
+          }
+          return `
+            <li class="group relative pl-4 border-l border-slate-700/80 hover:border-indigo-500 transition-colors py-1">
+              <span class="absolute -left-[3px] top-2.5 w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-indigo-400 transition-colors"></span>
+              <p class="text-[14.5px] leading-relaxed text-slate-300">${highlightKeyFacts(sub.text)}</p>
+            </li>`;
+        }).join('');
+
+        return `
+          <article class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-200 ${isRead ? 'opacity-65 grayscale-[20%]' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex-1 cursor-pointer select-none" onclick="toggleCardCollapse(${globalIdx})">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">#${localIdx + 1}</span>
+                  <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${cat.color}">${cat.name}</span>
+                  ${isRead ? '<span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">COMPLETED</span>' : ''}
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-white hover:text-indigo-300 transition flex items-center gap-2">
+                  <span>${t.topic}</span>
+                  <svg class="w-4 h-4 text-slate-500 transition-transform ${isCollapsed ? '-rotate-90' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="toggleStar(${globalIdx}, event)" title="Save for revision"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center border transition ${isStarred ? 'border-amber-500/50 bg-amber-500/10 text-amber-400' : 'border-slate-800 text-slate-500 hover:text-slate-200'}">
+                  ${isStarred ? '★' : '☆'}
+                </button>
+                <button onclick="copyTopicMarkdown(${globalIdx}, this)" title="Copy pointers as Markdown"
+                  class="w-8 h-8 rounded-lg flex items-center justify-center border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                </button>
+                <button onclick="toggleRead(${globalIdx})"
+                  class="text-xs px-3 py-1.5 rounded-lg border font-medium transition ${isRead ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10' : 'border-slate-700 text-slate-300 hover:border-slate-500 bg-slate-800/80'}">
+                  ${isRead ? '✓ Read' : 'Mark Read'}
+                </button>
+              </div>
+            </div>
+            ${isCollapsed ? '' : `<ul class="mt-4 space-y-2 pt-3 border-t border-slate-800/60">${itemsHtml}</ul>`}
+          </article>`;
+      }).join('');
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const matched = allItems
+        .map((item, globalIdx) => ({ item, globalIdx }))
+        .filter(({ item }) => {
+          const isRead = readSet.has(item.topic);
+          const isStarred = starredSet.has(item.topic);
+          if (activeFilter === 'unread' && isRead) return false;
+          if (activeFilter === 'starred' && !isStarred) return false;
+          if (!query) return true;
+          return item.topic.toLowerCase().includes(query) ||
+            item.items.some(i => (i.text || '').toLowerCase().includes(query));
+        });
+
+      const prelimsList = matched.filter(x => x.item.section === 'prelims');
+      const mainsList = matched.filter(x => x.item.section === 'mains');
+
+      document.getElementById('prelims-section').style.display = prelimsList.length ? 'block' : 'none';
+      document.getElementById('mains-section').style.display = mainsList.length ? 'block' : 'none';
+      document.getElementById('empty-state').classList.toggle('hidden', matched.length > 0);
+
+      renderCardList(prelimsList, 'prelims-container', 'bg-indigo-500');
+      renderCardList(mainsList, 'mains-container', 'bg-amber-500');
+    }
+
+    document.getElementById('search-input').addEventListener('input', applyFilters);
+    loadData();
+  </script>
+</body>
+</html>
 
