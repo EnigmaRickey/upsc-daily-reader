@@ -7,9 +7,6 @@ import os
 
 DOMAIN = "https://vajiramandravi.com"
 
-# =====================================================================
-# EASY-TO-EDIT CONFIG
-# =====================================================================
 CONFIG = {
     "sections": [
         {
@@ -23,10 +20,10 @@ CONFIG = {
             "url_slug": "/upsc-mains-current-affairs/"
         }
     ],
-    "topic_tags": ["h2"],                     # Main topic card title
-    "subtopic_tags": ["h3", "h4", "h5"],      # Subheadings inside each card
-    "content_tags": ["p", "li"],              # Paragraphs and bullet points
-    "skip_faq_sections": True,                # Skips repetitive "... FAQs" & Q1/Q2 blocks
+    "topic_tags": ["h2"],
+    "subtopic_tags": ["h3", "h4", "h5"],
+    "content_tags": ["p", "li"],
+    "skip_faq_sections": True,
     "ignore_headings": [
         "Trending", "Recent Post", "Archives by Date", "Related Posts",
         "UPSC Exam 2027", "Table of Contents", "Leave a Reply",
@@ -39,9 +36,12 @@ CONFIG = {
         "Vajiram & Ravi provides Daily", "UPSC Prelims Result", "UPSC Mains Result"
     ]
 }
-# =====================================================================
 
-HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "en-US,en;q=0.9"
+}
 IST = timezone(timedelta(hours=5, minutes=30))
 MONTH_PATTERN = re.compile(
     r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2}",
@@ -65,7 +65,7 @@ def find_latest_url(section_cfg):
                 return full_url, match.group(0)
 
     now_ist = datetime.now(IST)
-    for days_ago in [0, 1, 2]:
+    for days_ago in:
         dt = now_ist - timedelta(days=days_ago)
         test_url = f"{archive_url}{dt.year}/{dt.month:02d}/{dt.day:02d}/"
         test_res = requests.get(test_url, headers=HEADERS, timeout=15)
@@ -80,9 +80,11 @@ def scrape_section(section_cfg):
         return {"date": None, "source_url": DOMAIN + section_cfg["path"], "topics": []}
 
     art_res = requests.get(article_url, headers=HEADERS, timeout=15)
+    print(f"[{section_cfg['key']}] URL: {article_url} | Status: {art_res.status_code} | Bytes: {len(art_res.text)}")
     art_soup = BeautifulSoup(art_res.text, "html.parser")
 
-    for noise in art_soup(["nav", "footer", "header", "script", "style", "aside"]):
+    # Do NOT decompose "header" because Vajiram's theme nests article content inside a header wrapper
+    for noise in art_soup(["nav", "footer", "script", "style", "aside"]):
         noise.decompose()
 
     root = art_soup.body or art_soup
@@ -102,9 +104,7 @@ def scrape_section(section_cfg):
         if any(phrase in text for phrase in CONFIG["ignore_phrases"]):
             continue
 
-        # 1. MAIN TOPIC HEADINGS (<h2>)
         if tag.name in CONFIG["topic_tags"]:
-            # Save previous valid topic
             if current_topic and current_topic["items"]:
                 topics.append(current_topic)
                 current_topic = None
@@ -121,20 +121,16 @@ def scrape_section(section_cfg):
             skip_block = False
             current_topic = {"topic": text, "items": []}
 
-        # 2. SUBHEADINGS & CONTENT INSIDE CURRENT TOPIC
         elif current_topic and not skip_block:
-            # If we hit a FAQ subheading or "Q1:" inside Mains, skip the rest of that FAQ block
             if CONFIG["skip_faq_sections"] and (text.lower().endswith("faqs") or FAQ_Q_PATTERN.match(text)):
                 skip_block = True
                 continue
 
-            # Skip Table of Contents anchor links (<li> wrapping only an <a> tag)
             if tag.name == "li":
                 a_tag = tag.find("a")
                 if a_tag and a_tag.get_text(" ", strip=True) == text:
                     continue
 
-            # Skip standalone date stamps ("December 22, 2026") and "News: TOI/NOA" tags
             if MONTH_PATTERN.fullmatch(text) or NEWS_SOURCE_PATTERN.match(text):
                 continue
 
