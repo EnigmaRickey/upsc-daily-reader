@@ -3,7 +3,8 @@ from bs4 import BeautifulSoup
 import json
 import re
 from datetime import datetime, timezone, timedelta
-import os
+
+DOMAIN = "https://vajiramandravi.com"
 
 # =====================================================================
 # EASY-TO-EDIT CONFIG
@@ -12,28 +13,27 @@ CONFIG = {
     "sections": [
         {
             "key": "prelims",
-            "label": "Prelims Pointers",
-            "archive_url": "https://vajiramandravi.com/current-affairs/upsc-prelims-current-affairs/",
+            "path": "/current-affairs/upsc-prelims-current-affairs/",
             "url_slug": "/upsc-prelims-current-affairs/"
         },
         {
             "key": "mains",
-            "label": "Mains Articles",
-            "archive_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/",
+            "path": "/current-affairs/upsc-mains-current-affairs/",
             "url_slug": "/upsc-mains-current-affairs/"
         }
     ],
-    "topic_tags": ["h2"],
-    "subtopic_tags": ["h3", "h4", "strong"],
-    "content_tags": ["p", "li"],
+    "topic_tags": ["h2"],                     # Main topic card title
+    "subtopic_tags": ["h3", "h4", "h5"],      # Subheadings inside the card (NO "strong")
+    "content_tags": ["p", "li"],              # Pointers and paragraphs
+    "skip_faq_sections": True,                # Set to False if you want FAQ sections included
     "stop_at_headings": [
-        "Trending", "Recent Post", "UPSC Prelims Current Affairs FAQs",
-        "UPSC Mains Current Affairs FAQs", "Archives by Date", "UPSC Exam 2027"
+        "Trending", "Recent Post", "Archives by Date", "UPSC Exam 2027",
+        "UPSC Prelims Current Affairs FAQs", "UPSC Mains Current Affairs FAQs"
     ],
     "ignore_phrases": [
         "UPSC Calendar", "Mentorship Program", "Test Series", "UPSC Syllabus",
         "Copied!", "Read more about", "Request a call back", "Want to Enroll",
-        "Get all your questions answered"
+        "Get all your questions answered", "by Vajiram & Ravi", "tailored for aspirants"
     ]
 }
 # =====================================================================
@@ -43,33 +43,34 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MONTH_PATTERN = re.compile(r"(January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+20\d{2}", re.I)
 
 def scrape_section(section_cfg):
-    res = requests.get(section_cfg["archive_url"], headers=HEADERS, timeout=15)
+    archive_url = DOMAIN + section_cfg["path"]
+    res = requests.get(archive_url, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(res.text, "html.parser")
     
     article_url, date_str = None, None
     for a in soup.find_all("a", href=True):
         text = a.get_text(" ", strip=True)
-        # Strictly match a real Date link (e.g., "December 22, 2026") and skip "/page/" links
-        if section_cfg["url_slug"] in a["href"] and "/page/" not in a["href"]:
+        href = a["href"]
+        if section_cfg["url_slug"] in href and "/page/" not in href:
             match = MONTH_PATTERN.search(text)
             if match:
-                article_url = a["href"]
+                article_url = href if href.startswith("http") else DOMAIN + href
                 date_str = match.group(0)
                 break
 
     if not article_url:
-        return {"date": None, "source_url": section_cfg["archive_url"], "topics": []}
+        return {"date": None, "source_url": archive_url, "topics": []}
 
     art_res = requests.get(article_url, headers=HEADERS, timeout=15)
     art_soup = BeautifulSoup(art_res.text, "html.parser")
     for noise in art_soup(["nav", "footer", "header", "script", "style", "aside"]):
         noise.decompose()
 
-    # Focus on main article container if present
     main_container = art_soup.find("article") or art_soup.find("main") or art_soup
 
     topics = []
     current_topic = None
+    in_faq_block = False
     all_tags = CONFIG["topic_tags"] + CONFIG["subtopic_tags"] + CONFIG["content_tags"]
 
     for tag in main_container.find_all(all_tags):
@@ -77,26 +78,44 @@ def scrape_section(section_cfg):
         if not text:
             continue
 
-        # Stop immediately if we hit footer/sidebar sections
+        # Stop when reaching footer/sidebar blocks
         if any(stop.lower() in text.lower() for stop in CONFIG["stop_at_headings"]):
             break
 
         if any(p in text for p in CONFIG["ignore_phrases"]):
             continue
 
+        # Handle main topic headings (<h2>)
         if tag.name in CONFIG["topic_tags"]:
-            # Skip the main page title header
             if "Current Affairs" in text and "202" in text:
                 continue
+
             if current_topic and current_topic["items"]:
                 topics.append(current_topic)
+                current_topic = None
+
+            # Skip repetitive "... FAQs" sections if enabled
+            if CONFIG["skip_faq_sections"] and text.strip().endswith("FAQs"):
+                in_faq_block = True
+                continue
+
+            in_faq_block = False
             current_topic = {"topic": text, "items": []}
 
-        elif current_topic:
-            if tag.name in CONFIG["subtopic_tags"] and len(text) < 100:
+        elif current_topic and not in_faq_block:
+            # Skip Table of Contents jump links (<li> containing only an <a> tag)
+            if tag.name == "li":
+                a_tag = tag.find("a")
+                if a_tag and a_tag.get_text(" ", strip=True) == text:
+                    continue
+
+            if tag.name in CONFIG["subtopic_tags"] and len(text) < 120:
                 if not current_topic["items"] or current_topic["items"][-1]["text"] != text:
                     current_topic["items"].append({"type": "subheading", "text": text})
             elif tag.name in CONFIG["content_tags"] and len(text) > 25:
+                # Skip standalone date lines under headings (e.g., "December 22, 2026")
+                if MONTH_PATTERN.fullmatch(text):
+                    continue
                 if not current_topic["items"] or current_topic["items"][-1]["text"] != text:
                     current_topic["items"].append({"type": "bullet", "text": text})
 
@@ -118,7 +137,7 @@ def main():
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
-    print(f"Scraped Prelims ({len(output['prelims']['topics'])} topics) and Mains ({len(output['mains']['topics'])} topics).")
+    print(f"Scraped Prelims ({len(output['prelims']['topics'])}) and Mains ({len(output['mains']['topics'])}).")
 
 if __name__ == "__main__":
     main()
