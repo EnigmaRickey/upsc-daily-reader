@@ -8,33 +8,33 @@ import os
 DOMAIN = "https://vajiramandravi.com"
 
 CONFIG = {
-    "sections": [
-        {
-            "key": "prelims",
-            "path": "/current-affairs/upsc-prelims-current-affairs/",
-            "url_slug": "/upsc-prelims-current-affairs/"
-        },
-        {
-            "key": "mains",
-            "path": "/current-affairs/upsc-mains-current-affairs/",
-            "url_slug": "/upsc-mains-current-affairs/"
-        }
-    ],
-    "topic_tags": ["h2"],
-    "subtopic_tags": ["h3", "h4", "h5"],
-    "content_tags": ["p", "li"],
+    "sections": list((
+        dict(
+            key="prelims",
+            path="/current-affairs/upsc-prelims-current-affairs/",
+            url_slug="/upsc-prelims-current-affairs/"
+        ),
+        dict(
+            key="mains",
+            path="/current-affairs/upsc-mains-current-affairs/",
+            url_slug="/upsc-mains-current-affairs/"
+        )
+    )),
+    "topic_tags": list(("h2",)),
+    "subtopic_tags": list(("h3", "h4", "h5")),
+    "content_tags": list(("p", "li")),
     "skip_faq_sections": True,
-    "ignore_headings": [
+    "ignore_headings": list((
         "Trending", "Recent Post", "Archives by Date", "Related Posts",
         "UPSC Exam 2027", "Table of Contents", "Leave a Reply",
         "UPSC Prelims Current Affairs FAQs", "UPSC Mains Current Affairs FAQs"
-    ],
-    "ignore_phrases": [
+    )),
+    "ignore_phrases": list((
         "UPSC Calendar", "Mentorship Program", "Test Series", "UPSC Syllabus",
         "Copied!", "Read more about", "Request a call back", "Want to Enroll",
         "Get all your questions answered", "tailored for aspirants",
         "Vajiram & Ravi provides Daily", "UPSC Prelims Result", "UPSC Mains Result"
-    ]
+    ))
 }
 
 HEADERS = {
@@ -50,22 +50,23 @@ MONTH_PATTERN = re.compile(
 NEWS_SOURCE_PATTERN = re.compile(r"^News\s*:\s*", re.I)
 FAQ_Q_PATTERN = re.compile(r"^Q\d+\s*[:\.]", re.I)
 
+
 def find_latest_url(section_cfg):
-    archive_url = DOMAIN + section_cfg["path"]
+    archive_url = DOMAIN + section_cfg.get("path")
     res = requests.get(archive_url, headers=HEADERS, timeout=15)
     soup = BeautifulSoup(res.text, "html.parser")
 
     for a in soup.find_all("a", href=True):
-        href = a["href"]
+        href = a.get("href", "")
         text = a.get_text(" ", strip=True)
-        if section_cfg["url_slug"] in href and "/page/" not in href:
+        if section_cfg.get("url_slug") in href and "/page/" not in href:
             match = MONTH_PATTERN.search(text)
             if match:
                 full_url = href if href.startswith("http") else DOMAIN + href
                 return full_url, match.group(0)
 
     now_ist = datetime.now(IST)
-    for days_ago in:
+    for days_ago in range(3):
         dt = now_ist - timedelta(days=days_ago)
         test_url = f"{archive_url}{dt.year}/{dt.month:02d}/{dt.day:02d}/"
         test_res = requests.get(test_url, headers=HEADERS, timeout=15)
@@ -74,24 +75,24 @@ def find_latest_url(section_cfg):
 
     return None, None
 
+
 def scrape_section(section_cfg):
     article_url, date_str = find_latest_url(section_cfg)
     if not article_url:
-        return {"date": None, "source_url": DOMAIN + section_cfg["path"], "topics": []}
+        return dict(date=None, source_url=DOMAIN + section_cfg.get("path"), topics=list())
 
     art_res = requests.get(article_url, headers=HEADERS, timeout=15)
-    print(f"[{section_cfg['key']}] URL: {article_url} | Status: {art_res.status_code} | Bytes: {len(art_res.text)}")
+    print(f"Fetched {section_cfg.get('key')}: {article_url} (HTTP {art_res.status_code}, {len(art_res.text)} bytes)")
     art_soup = BeautifulSoup(art_res.text, "html.parser")
 
-    # Do NOT decompose "header" because Vajiram's theme nests article content inside a header wrapper
-    for noise in art_soup(["nav", "footer", "script", "style", "aside"]):
+    for noise in art_soup.find_all(list(("nav", "footer", "script", "style", "aside"))):
         noise.decompose()
 
     root = art_soup.body or art_soup
-    topics = []
+    topics = list()
     current_topic = None
     skip_block = False
-    all_tags = CONFIG["topic_tags"] + CONFIG["subtopic_tags"] + CONFIG["content_tags"]
+    all_tags = CONFIG.get("topic_tags") + CONFIG.get("subtopic_tags") + CONFIG.get("content_tags")
 
     for tag in root.find_all(all_tags):
         if tag.name == "p" and tag.find_parent("li"):
@@ -101,28 +102,28 @@ def scrape_section(section_cfg):
         if not text:
             continue
 
-        if any(phrase in text for phrase in CONFIG["ignore_phrases"]):
+        if any(phrase in text for phrase in CONFIG.get("ignore_phrases")):
             continue
 
-        if tag.name in CONFIG["topic_tags"]:
-            if current_topic and current_topic["items"]:
+        if tag.name in CONFIG.get("topic_tags"):
+            if current_topic and current_topic.get("items"):
                 topics.append(current_topic)
                 current_topic = None
 
             lower_text = text.lower()
             is_banner = lower_text.startswith("upsc prelims current affairs") or lower_text.startswith("upsc mains current affairs")
-            is_ignored = any(ign.lower() in lower_text for ign in CONFIG["ignore_headings"])
-            is_faq = CONFIG["skip_faq_sections"] and lower_text.endswith("faqs")
+            is_ignored = any(ign.lower() in lower_text for ign in CONFIG.get("ignore_headings"))
+            is_faq = CONFIG.get("skip_faq_sections") and lower_text.endswith("faqs")
 
             if is_banner or is_ignored or is_faq:
                 skip_block = True
                 continue
 
             skip_block = False
-            current_topic = {"topic": text, "items": []}
+            current_topic = dict(topic=text, items=list())
 
         elif current_topic and not skip_block:
-            if CONFIG["skip_faq_sections"] and (text.lower().endswith("faqs") or FAQ_Q_PATTERN.match(text)):
+            if CONFIG.get("skip_faq_sections") and (text.lower().endswith("faqs") or FAQ_Q_PATTERN.match(text)):
                 skip_block = True
                 continue
 
@@ -134,43 +135,50 @@ def scrape_section(section_cfg):
             if MONTH_PATTERN.fullmatch(text) or NEWS_SOURCE_PATTERN.match(text):
                 continue
 
-            if tag.name in CONFIG["subtopic_tags"]:
-                if not current_topic["items"] or current_topic["items"][-1]["text"] != text:
-                    current_topic["items"].append({"type": "subheading", "text": text})
+            items = current_topic.get("items")
+            if tag.name in CONFIG.get("subtopic_tags"):
+                if not items or items[-1].get("text") != text:
+                    items.append(dict(type="subheading", text=text))
 
-            elif tag.name in CONFIG["content_tags"] and len(text) > 12:
-                if not current_topic["items"] or current_topic["items"][-1]["text"] != text:
-                    current_topic["items"].append({"type": "bullet", "text": text})
+            elif tag.name in CONFIG.get("content_tags") and len(text) > 12:
+                if not items or items[-1].get("text") != text:
+                    items.append(dict(type="bullet", text=text))
 
-    if current_topic and current_topic["items"]:
+    if current_topic and current_topic.get("items"):
         topics.append(current_topic)
 
-    return {
-        "date": date_str,
-        "source_url": article_url,
-        "topics": topics
-    }
+    return dict(
+        date=date_str,
+        source_url=article_url,
+        topics=topics
+    )
+
 
 def main():
-    output = {
-        "last_checked_ist": datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
-        "prelims": scrape_section(CONFIG["sections"][0]),
-        "mains": scrape_section(CONFIG["sections"][1])
-    }
+    sections = CONFIG.get("sections")
+    output = dict(
+        last_checked_ist=datetime.now(IST).strftime("%d %b %Y, %I:%M %p IST"),
+        prelims=scrape_section(sections[0]),
+        mains=scrape_section(sections[1])
+    )
 
     if os.path.exists("data.json"):
         try:
             with open("data.json", "r", encoding="utf-8") as f:
                 old = json.load(f)
+            old_p = old.get("prelims", {})
+            old_m = old.get("mains", {})
+            new_p = output.get("prelims", {})
+            new_m = output.get("mains", {})
             same_p = (
-                old.get("prelims", {}).get("date") == output["prelims"]["date"]
-                and len(old.get("prelims", {}).get("topics", [])) == len(output["prelims"]["topics"])
-                and len(output["prelims"]["topics"]) > 0
+                old_p.get("date") == new_p.get("date")
+                and len(old_p.get("topics", list())) == len(new_p.get("topics", list()))
+                and len(new_p.get("topics", list())) > 0
             )
             same_m = (
-                old.get("mains", {}).get("date") == output["mains"]["date"]
-                and len(old.get("mains", {}).get("topics", [])) == len(output["mains"]["topics"])
-                and len(output["mains"]["topics"]) > 0
+                old_m.get("date") == new_m.get("date")
+                and len(old_m.get("topics", list())) == len(new_m.get("topics", list()))
+                and len(new_m.get("topics", list())) > 0
             )
             if same_p and same_m:
                 print("Already up to date.")
@@ -180,7 +188,8 @@ def main():
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
-    print(f"Success: Prelims ({len(output['prelims']['topics'])} topics), Mains ({len(output['mains']['topics'])} topics).")
+    print(f"Done: Prelims ({len(output.get('prelims').get('topics'))} topics), Mains ({len(output.get('mains').get('topics'))} topics).")
+
 
 if __name__ == "__main__":
     main()
