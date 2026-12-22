@@ -13,13 +13,13 @@ CONFIG = {
         {
             "key": "prelims",
             "label": "Prelims Pointers",
-            "archive_url": "https://vajiramandravi.com",
+            "archive_url": "https://vajiramandravi.com/current-affairs/upsc-prelims-current-affairs/",
             "url_slug": "/upsc-prelims-current-affairs/"
         },
         {
             "key": "mains",
             "label": "Mains Articles",
-            "archive_url": "https://vajiramandravi.com",
+            "archive_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/",
             "url_slug": "/upsc-mains-current-affairs/"
         }
     ],
