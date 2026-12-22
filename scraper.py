@@ -23,8 +23,8 @@ CONFIG = {
             "url_slug": "/upsc-mains-current-affairs/"
         }
     ],
-    "topic_tags": ["h2", "h3"],
-    "subtopic_tags": ["h4", "strong"],
+    "topic_tags": ["h2"],
+    "subtopic_tags": ["h3", "h4", "strong"],
     "content_tags": ["p", "li"],
     "stop_at_headings": [
         "Trending", "Recent Post", "UPSC Prelims Current Affairs FAQs",
