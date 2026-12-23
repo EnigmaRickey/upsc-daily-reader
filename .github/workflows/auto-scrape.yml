@@ -1,9 +1,9 @@
 name: Auto Scrape Daily Pointers
 on:
   schedule:
-    # Runs at 10:00 AM, 1:00 PM, 4:00 PM, 7:00 PM, and 10:00 PM IST
-    - cron: '30 4,7,10,13,16 * * *'
-  workflow_dispatch: # Adds a manual "Run workflow" button in GitHub
+    # Off-peak minutes (:47) at 11:17 AM, 2:17 PM, 5:17 PM, 8:17 PM, and 10:17 PM IST
+    - cron: '47 5,8,11,14,16 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -25,4 +25,3 @@ jobs:
           git add data.json
           git diff --staged --quiet || git commit -m "Update daily pointers"
           git push
-
