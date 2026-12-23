@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Daily UPSC Briefing · Prelims & Mains</title>
-   <script>
+  <script>
     (function() {
       var tw = document.createElement('script');
       tw.src = 'https://' + 'cdn.' + 'tailwindcss' + '.com';
@@ -17,17 +17,18 @@
     })();
   </script>
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
+            sans: new Array('"Plus Jakarta Sans"', 'system-ui', 'sans-serif'),
+            mono: new Array('"JetBrains Mono"', 'monospace'),
           }
         }
       }
-    }
+    };
   </script>
   <style>
     html { scroll-behavior: smooth; }
@@ -86,6 +87,7 @@
         </div>
       </div>
     </header>
+
     <div class="space-y-3 mb-8">
       <div class="relative">
         <input id="search-input" type="text" placeholder="Search across Prelims & Mains (e.g. IUCN, Trade Deal, Article 21, RBI)..."
@@ -140,11 +142,17 @@
     </div>
   </div>
   <script>
-    let allItems = [];
+    let allItems = new Array();
+    let renderedLookup = {};
     let activeFilter = 'all';
+
     const readSet = new Set(JSON.parse(localStorage.getItem('upsc_readTopics') || '[]'));
-    const starredSet = new Set(JSON.parse(localStorage.getItem('upsc_starredTopics') || '[]'));
     const collapsedSet = new Set();
+    let savedMap = JSON.parse(localStorage.getItem('upsc_savedArticles_v2') || '{}');
+
+    function persistSavedMap() {
+      localStorage.setItem('upsc_savedArticles_v2', JSON.stringify(savedMap));
+    }
 
     function highlightKeyFacts(text) {
       if (!text) return '';
@@ -156,7 +164,7 @@
     }
 
     function inferCategory(topicTitle, items) {
-      const fullText = (topicTitle + ' ' + items.map(i => i.text).join(' ')).toLowerCase();
+      const fullText = (topicTitle + ' ' + (items || new Array()).map(i => i.text).join(' ')).toLowerCase();
       if (/species|sanctuary|national park|iucn|forest|wetland|ramsar|biodiversity|wildlife|emission|climate/.test(fullText)) {
         return { name: 'Environment & Ecology', color: 'border-emerald-500/30 text-emerald-400 bg-emerald-500/10' };
       }
@@ -181,16 +189,27 @@
         if (!res.ok) throw new Error('Data file not found');
         const data = await res.json();
 
-        const pTopics = (data.prelims?.topics || []).map((t, i) => ({ ...t, section: 'prelims', uid: `p-${i}` }));
-        const mTopics = (data.mains?.topics || []).map((t, i) => ({ ...t, section: 'mains', uid: `m-${i}` }));
-        allItems = [...pTopics, ...mTopics];
+        const pDate = data.prelims?.date || '';
+        const mDate = data.mains?.date || '';
+        const pTopics = (data.prelims?.topics || new Array()).map(t => ({ ...t, section: 'prelims', date: pDate }));
+        const mTopics = (data.mains?.topics || new Array()).map(t => ({ ...t, section: 'mains', date: mDate }));
+        allItems = pTopics.concat(mTopics);
 
-        document.getElementById('date-title').textContent = data.prelims?.date || data.mains?.date || "Daily UPSC Briefing";
+        let updated = false;
+        allItems.forEach(item => {
+          if (Object.prototype.hasOwnProperty.call(savedMap, item.topic)) {
+            savedMap[item.topic] = { ...savedMap[item.topic], ...item };
+            updated = true;
+          }
+        });
+        if (updated) persistSavedMap();
+
+        document.getElementById('date-title').textContent = pDate || mDate || 'Daily UPSC Briefing';
         document.getElementById('sync-time').textContent = data.last_checked_ist ? `Synced: ${data.last_checked_ist}` : 'Live';
         document.getElementById('meta-info').innerHTML = `<span><b>${pTopics.length}</b> Prelims Topics</span> <span>•</span> <span><b>${mTopics.length}</b> Mains Articles</span>`;
 
-        document.getElementById('prelims-date-badge').textContent = data.prelims?.date ? `(${data.prelims.date})` : '';
-        document.getElementById('mains-date-badge').textContent = data.mains?.date ? `(${data.mains.date})` : '';
+        document.getElementById('prelims-date-badge').textContent = pDate ? `(${pDate})` : '';
+        document.getElementById('mains-date-badge').textContent = mDate ? `(${mDate})` : '';
         document.getElementById('prelims-source').href = data.prelims?.source_url || '#';
         document.getElementById('mains-source').href = data.mains?.source_url || '#';
       } catch (e) {
@@ -200,29 +219,39 @@
       applyFilters();
     }
 
-    function toggleRead(index) {
-      const item = allItems[index];
+    function toggleRead(renderId) {
+      const item = renderedLookup[renderId];
       if (!item) return;
       if (readSet.has(item.topic)) readSet.delete(item.topic);
       else readSet.add(item.topic);
-      localStorage.setItem('upsc_readTopics', JSON.stringify([...readSet]));
+      localStorage.setItem('upsc_readTopics', JSON.stringify(Array.from(readSet)));
       updateTelemetry();
       applyFilters();
     }
 
-    function toggleStar(index, event) {
+    function toggleStar(renderId, event) {
       event.stopPropagation();
-      const item = allItems[index];
+      const item = renderedLookup[renderId];
       if (!item) return;
-      if (starredSet.has(item.topic)) starredSet.delete(item.topic);
-      else starredSet.add(item.topic);
-      localStorage.setItem('upsc_starredTopics', JSON.stringify([...starredSet]));
+      if (Object.prototype.hasOwnProperty.call(savedMap, item.topic)) {
+        delete savedMap[item.topic];
+      } else {
+        savedMap[item.topic] = {
+          topic: item.topic,
+          section: item.section,
+          date: item.date || '',
+          image: item.image || null,
+          items: item.items || new Array(),
+          savedAt: Date.now()
+        };
+      }
+      persistSavedMap();
       updateTelemetry();
       applyFilters();
     }
 
-    function toggleCardCollapse(index) {
-      const item = allItems[index];
+    function toggleCardCollapse(renderId) {
+      const item = renderedLookup[renderId];
       if (!item) return;
       if (collapsedSet.has(item.topic)) collapsedSet.delete(item.topic);
       else collapsedSet.add(item.topic);
@@ -230,15 +259,16 @@
     }
 
     function toggleAllCards(expand) {
+      const sourceList = activeFilter === 'starred' ? Object.values(savedMap) : allItems;
       if (expand) collapsedSet.clear();
-      else allItems.forEach(t => collapsedSet.add(t.topic));
+      else sourceList.forEach(t => collapsedSet.add(t.topic));
       applyFilters();
     }
-    function copyTopicMarkdown(index, btnEl) {
-      const t = allItems[index];
+    function copyTopicMarkdown(renderId, btnEl) {
+      const t = renderedLookup[renderId];
       if (!t) return;
-      let md = `### [${t.section.toUpperCase()}] ${t.topic}\n`;
-      t.items.forEach(i => {
+      let md = `### [${(t.section || 'UPSC').toUpperCase()}] ${t.topic}${t.date ? ` (${t.date})` : ''}\n`;
+      (t.items || new Array()).forEach(i => {
         if (i.type === 'subheading') md += `\n**${i.text}**\n`;
         else md += `- ${i.text}\n`;
       });
@@ -251,7 +281,7 @@
 
     function setFilter(filter) {
       activeFilter = filter;
-      ['all', 'unread', 'starred'].forEach(tab => {
+      Array.of('all', 'unread', 'starred').forEach(tab => {
         const el = document.getElementById(`tab-${tab}`);
         el.className = tab === filter
           ? "px-3 py-1.5 rounded-lg font-medium transition text-white bg-slate-800 shadow-sm"
@@ -263,7 +293,7 @@
     function updateTelemetry() {
       const total = allItems.length;
       const readCount = allItems.filter(t => readSet.has(t.topic)).length;
-      const starredCount = allItems.filter(t => starredSet.has(t.topic)).length;
+      const starredCount = Object.keys(savedMap).length;
       const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
 
       document.getElementById('cnt-all').textContent = total;
@@ -273,15 +303,15 @@
       document.getElementById('progress-bar').style.width = `${pct}%`;
     }
 
-    function renderCardList(itemsWithIndex, containerId, accentColor) {
+    function renderCardList(entries, containerId, accentColor) {
       const container = document.getElementById(containerId);
-      container.innerHTML = itemsWithIndex.map(({ item: t, globalIdx }, localIdx) => {
+      container.innerHTML = entries.map(({ item: t, renderId }, localIdx) => {
         const isRead = readSet.has(t.topic);
-        const isStarred = starredSet.has(t.topic);
+        const isStarred = Object.prototype.hasOwnProperty.call(savedMap, t.topic);
         const isCollapsed = collapsedSet.has(t.topic);
         const cat = inferCategory(t.topic, t.items);
 
-        const itemsHtml = t.items.map(sub => {
+        const itemsHtml = (t.items || new Array()).map(sub => {
           if (sub.type === 'subheading') {
             return `
               <div class="flex items-center gap-2 mt-4 mb-2">
@@ -299,10 +329,11 @@
         return `
           <article class="glass-card rounded-2xl p-5 sm:p-6 transition-all duration-200 ${isRead ? 'opacity-65 grayscale-[20%]' : ''}">
             <div class="flex items-start justify-between gap-3">
-              <div class="flex-1 cursor-pointer select-none" onclick="toggleCardCollapse(${globalIdx})">
+              <div class="flex-1 cursor-pointer select-none" onclick="toggleCardCollapse(${renderId})">
                 <div class="flex flex-wrap items-center gap-2 mb-2">
                   <span class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400">#${localIdx + 1}</span>
                   <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${cat.color}">${cat.name}</span>
+                  ${activeFilter === 'starred' && t.date ? `<span class="text-[11px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">${t.date}</span>` : ''}
                   ${isRead ? '<span class="text-[11px] font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">COMPLETED</span>' : ''}
                 </div>
                 <h2 class="text-base sm:text-lg font-bold text-white hover:text-indigo-300 transition flex items-center gap-2">
@@ -314,15 +345,15 @@
               </div>
 
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="toggleStar(${globalIdx}, event)" title="Save for revision"
+                <button onclick="toggleStar(${renderId}, event)" title="Save for revision"
                   class="w-8 h-8 rounded-lg flex items-center justify-center border transition ${isStarred ? 'border-amber-500/50 bg-amber-500/10 text-amber-400' : 'border-slate-800 text-slate-500 hover:text-slate-200'}">
                   ${isStarred ? '★' : '☆'}
                 </button>
-                <button onclick="copyTopicMarkdown(${globalIdx}, this)" title="Copy pointers as Markdown"
+                <button onclick="copyTopicMarkdown(${renderId}, this)" title="Copy pointers as Markdown"
                   class="w-8 h-8 rounded-lg flex items-center justify-center border border-slate-800 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 transition">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                 </button>
-                <button onclick="toggleRead(${globalIdx})"
+                <button onclick="toggleRead(${renderId})"
                   class="text-xs px-3 py-1.5 rounded-lg border font-medium transition ${isRead ? 'border-emerald-500/40 text-emerald-400 bg-emerald-500/10' : 'border-slate-700 text-slate-300 hover:border-slate-500 bg-slate-800/80'}">
                   ${isRead ? '✓ Read' : 'Mark Read'}
                 </button>
@@ -343,16 +374,25 @@
 
     function applyFilters() {
       const query = document.getElementById('search-input').value.toLowerCase().trim();
-      const matched = allItems
-        .map((item, globalIdx) => ({ item, globalIdx }))
-        .filter(({ item }) => {
+      const baseList = activeFilter === 'starred'
+        ? Object.values(savedMap).sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0))
+        : allItems;
+
+      renderedLookup = {};
+      let nextId = 0;
+
+      const matched = baseList
+        .filter(item => {
           const isRead = readSet.has(item.topic);
-          const isStarred = starredSet.has(item.topic);
           if (activeFilter === 'unread' && isRead) return false;
-          if (activeFilter === 'starred' && !isStarred) return false;
           if (!query) return true;
           return item.topic.toLowerCase().includes(query) ||
-            item.items.some(i => (i.text || '').toLowerCase().includes(query));
+            (item.items || new Array()).some(i => (i.text || '').toLowerCase().includes(query));
+        })
+        .map(item => {
+          const renderId = nextId++;
+          renderedLookup[renderId] = item;
+          return { item, renderId };
         });
 
       const prelimsList = matched.filter(x => x.item.section === 'prelims');
@@ -371,4 +411,3 @@
   </script>
 </body>
 </html>
-
