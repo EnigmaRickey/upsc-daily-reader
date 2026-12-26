@@ -1,5 +1,5 @@
 {
-  "last_checked_ist": "26 Dec 2026, 08:31 AM IST",
+  "last_checked_ist": "26 Dec 2026, 11:31 AM IST",
   "prelims": {
     "date": "December 25, 2026",
     "source_url": "https://vajiramandravi.com/current-affairs/upsc-prelims-current-affairs/2026/12/25/",
@@ -675,256 +675,282 @@
     ]
   },
   "mains": {
-    "date": "December 25, 2026",
-    "source_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/2026/12/25/",
+    "date": "December 26, 2026",
+    "source_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/2026/12/26/",
     "topics": [
       {
-        "topic": "Online Safety in India – Balancing Digital Freedom with Platform Accountability",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/25163406/Online-Safety-in-India-Balancing-Digital-Freedom-with-Platform-Accountability.jpg?v=1798196646",
+        "topic": "LLMjacking Explained – How Hackers Hijack AI Access and Run Up Cloud Bills",
+        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/26112334/LLMjacking-Hackers-hijack-AI-access-leaving-enterprises-with-crores-in-cloud-bills.jpg?v=1798264413",
         "items": [
           {
             "type": "subheading",
-            "text": "Online Safety in India Latest News"
+            "text": "LLMjacking Latest News"
           },
           {
             "type": "bullet",
-            "text": "Digital platforms have become essential to everyday life, but their expansion has also increased cybercrime, exploitation, misinformation and privacy violations."
-          },
-          {
-            "type": "bullet",
-            "text": "Children and women, followed by senior citizens, young people, start-ups and MSMEs are the most vulnerable groups."
-          },
-          {
-            "type": "bullet",
-            "text": "Amid this backdrop, the Ministry of Electronics and Information Technology (MeitY) has released a consultation paper on the online safety of citizens to give them a voice against online harms and establish an effective grievance-redressal mechanism ."
+            "text": "Cybersecurity firms are warning about \"LLMjacking\", where criminals steal access to AI models and resell it, leaving enterprises with huge cloud bills."
           },
           {
             "type": "subheading",
-            "text": "Multiple Dimensions of Digital Insecurity"
+            "text": "Context"
           },
           {
             "type": "bullet",
-            "text": "Crimes against children and women: Online child sexual abuse, exploitation and grooming. Non-consensual intimate imagery and revenge porn. Sextortion, cyberstalking, online harassment and gender-based abuse. Key principle : Consent to create an intimate image does not imply consent to publish it. Global dimension: UN and UNICEF findings indicate that approximately one in five children (around two crore) across 21 countries experienced online sexual abuse or exploitation in a year."
+            "text": "Large language models (LLMs) are the AI systems behind chatbots and many business tools."
           },
           {
             "type": "bullet",
-            "text": "Online child sexual abuse, exploitation and grooming."
+            "text": "Companies usually access them through an application programming interface (API) , which is a way for one piece of software to use another."
           },
           {
             "type": "bullet",
-            "text": "Non-consensual intimate imagery and revenge porn."
+            "text": "An API key is a digital password that identifies the paying customer. Cloud platforms use similar credentials to control who can use their computing power, including the expensive processors needed to run AI."
           },
           {
             "type": "bullet",
-            "text": "Sextortion, cyberstalking, online harassment and gender-based abuse."
+            "text": "Every use of an AI model is metered and billed to the account holder. Whoever holds the key can therefore spend the account holder's money."
           },
           {
             "type": "bullet",
-            "text": "Key principle : Consent to create an intimate image does not imply consent to publish it."
-          },
-          {
-            "type": "bullet",
-            "text": "Global dimension: UN and UNICEF findings indicate that approximately one in five children (around two crore) across 21 countries experienced online sexual abuse or exploitation in a year."
-          },
-          {
-            "type": "bullet",
-            "text": "Financial and cyber fraud: Digital arrest scams, impersonation and financial fraud. Over 66 lakh complaints and approximately ₹55,000 crore in losses over five years ( NCRB ). Senior citizens are particularly vulnerable, often losing their lifetime savings."
-          },
-          {
-            "type": "bullet",
-            "text": "Digital arrest scams, impersonation and financial fraud."
-          },
-          {
-            "type": "bullet",
-            "text": "Over 66 lakh complaints and approximately ₹55,000 crore in losses over five years ( NCRB )."
-          },
-          {
-            "type": "bullet",
-            "text": "Senior citizens are particularly vulnerable, often losing their lifetime savings."
-          },
-          {
-            "type": "bullet",
-            "text": "Emerging technological threats: Deepfakes and manipulated information. Harmful use of bots, click-baiting and doxxing. Online personation, cybersquatting and harmful advertisements. Prohibited online listings and sales."
-          },
-          {
-            "type": "bullet",
-            "text": "Deepfakes and manipulated information."
-          },
-          {
-            "type": "bullet",
-            "text": "Harmful use of bots, click-baiting and doxxing."
-          },
-          {
-            "type": "bullet",
-            "text": "Online personation, cybersquatting and harmful advertisements."
-          },
-          {
-            "type": "bullet",
-            "text": "Prohibited online listings and sales."
+            "text": "Criminals have long stolen computing power from cloud accounts to mine cryptocurrency. They are now stealing it to run AI workloads. One security firm founder describes this as the same crime with a new target."
           },
           {
             "type": "subheading",
-            "text": "Proposed Regulatory Approach"
+            "text": "About LLMjacking"
           },
           {
             "type": "bullet",
-            "text": "From platform neutrality to accountability: The consultation seeks to make Online Service Providers ( OSPs ) more accountable for the harms occurring through their platforms."
+            "text": "LLMjacking is the hijacking of access to large language models, or of the computing resources used to run them."
           },
           {
             "type": "bullet",
-            "text": "Immediate response to serious violations:"
+            "text": "Attackers steal API keys or cloud credentials and use the compromised accounts to run costly workloads without paying. The victim receives the bill."
           },
           {
             "type": "bullet",
-            "text": "Prompt removal of child sexual abuse material, grooming-related content and non-consensual intimate imagery. Action against digital arrest scams, including account closure and sharing relevant information with law enforcement. Removal of deepfakes and criminal proceedings against perpetrators. Ensuring that digital arrest offenders face actual legal consequences."
-          },
-          {
-            "type": "bullet",
-            "text": "Prompt removal of child sexual abuse material, grooming-related content and non-consensual intimate imagery."
-          },
-          {
-            "type": "bullet",
-            "text": "Action against digital arrest scams, including account closure and sharing relevant information with law enforcement."
-          },
-          {
-            "type": "bullet",
-            "text": "Removal of deepfakes and criminal proceedings against perpetrators."
-          },
-          {
-            "type": "bullet",
-            "text": "Ensuring that digital arrest offenders face actual legal consequences."
-          },
-          {
-            "type": "bullet",
-            "text": "Child-centric digital safety: Online platforms should - Avoid harmful design features and content formats. Introduce age-appropriate access, safety features and parental controls. Stop tracking children for targeted advertisements. Conduct periodic expert-led audits and publish audit reports."
-          },
-          {
-            "type": "bullet",
-            "text": "Avoid harmful design features and content formats."
-          },
-          {
-            "type": "bullet",
-            "text": "Introduce age-appropriate access, safety features and parental controls."
-          },
-          {
-            "type": "bullet",
-            "text": "Stop tracking children for targeted advertisements."
-          },
-          {
-            "type": "bullet",
-            "text": "Conduct periodic expert-led audits and publish audit reports."
-          },
-          {
-            "type": "bullet",
-            "text": "Greater transparency and user empowerment: Proposed obligations include - Transparent platform policies and designated grievance officers. Voluntary user verification. Verification of e-commerce sellers. Labelling of synthetically generated content. Option to opt out of algorithm-based recommendations. Disclosure of paid promotions. Interoperability of communication services. Cooperation with law enforcement agencies."
-          },
-          {
-            "type": "bullet",
-            "text": "Transparent platform policies and designated grievance officers."
-          },
-          {
-            "type": "bullet",
-            "text": "Voluntary user verification."
-          },
-          {
-            "type": "bullet",
-            "text": "Verification of e-commerce sellers."
-          },
-          {
-            "type": "bullet",
-            "text": "Labelling of synthetically generated content."
-          },
-          {
-            "type": "bullet",
-            "text": "Option to opt out of algorithm-based recommendations."
-          },
-          {
-            "type": "bullet",
-            "text": "Disclosure of paid promotions."
-          },
-          {
-            "type": "bullet",
-            "text": "Interoperability of communication services."
-          },
-          {
-            "type": "bullet",
-            "text": "Cooperation with law enforcement agencies."
+            "text": "Detection is hard because the attacker usually uses valid credentials, so the activity looks like normal use."
           },
           {
             "type": "subheading",
-            "text": "Three-Tier/ Decentralised Grievance Redressal Mechanism"
+            "text": "How Large the Losses Can Be"
           },
           {
             "type": "bullet",
-            "text": "Level 1 - Platform-Level Mechanism: Initial complaint resolution by the Online Service Provider."
+            "text": "A Mumbai-based software firm's monthly cloud spending reportedly jumped from about Rs 1 lakh to Rs 3.15 crore. No consolidated data exists yet on such incidents among Indian enterprises."
           },
           {
             "type": "bullet",
-            "text": "Level 2 - State-Level Mechanism: Escalation to State-level grievance authorities."
+            "text": "Google's Threat Intelligence Group, in a November 2026 report, documented incidents across North and South America and the Asia-Pacific. In some cases, fraudulent charges passed $100,000 a day, and bills at some firms reached $1 million before access was cut off."
           },
           {
             "type": "bullet",
-            "text": "Level 3 - National-Level Mechanism: Final escalation and resolution at the national level."
+            "text": "In one case, an attacker used stolen third-party API keys to make more than 500,000 LLM calls in under eight hours to power a service called Jet Night."
+          },
+          {
+            "type": "bullet",
+            "text": "This created almost $1 million in token costs for the victim. The service advertised unlimited usage for about $60 a month, which Google took as a sign that it was running on stolen credentials."
+          },
+          {
+            "type": "bullet",
+            "text": "Attackers have also set up GPU servers, proxy endpoints and AI agent workloads in victims' accounts, using computing capacity that the victims pay for."
           },
           {
             "type": "subheading",
-            "text": "Balancing Accountability with Constitutional Safeguards"
+            "text": "The Underground Market"
           },
           {
             "type": "bullet",
-            "text": "Platforms must operate in accordance with the Constitution and the laws of India."
+            "text": "Stolen access feeds a resale market. Google identified illicit routing gateways called \"LLM Mixers\" that gather and resell unauthorised access to AI models. Buyers pay discounted rates, while the usage is billed to compromised accounts."
           },
           {
             "type": "bullet",
-            "text": "However, regulation must avoid arbitrary censorship by ensuring: Freedom of expression : Action against misinformation should be based on verifiably false or manipulated information, not mere differences of opinion. Due process: Platforms must properly investigate complaints rather than resort to indiscriminate content takedowns. National security: Government powers to act on grounds such as sovereignty, security and public order should continue with appropriate safeguards. Platform accountability: Digital platforms should bear responsibilities comparable to those imposed on businesses operating in the physical world."
+            "text": "Security researchers report daily dark-web posts about LLMs in 2026."
           },
           {
             "type": "bullet",
-            "text": "Freedom of expression : Action against misinformation should be based on verifiably false or manipulated information, not mere differences of opinion."
+            "text": "AI providers have identified services that pool stolen API keys, and resellers who offer discounted access using stolen subscriber credentials."
           },
           {
             "type": "bullet",
-            "text": "Due process: Platforms must properly investigate complaints rather than resort to indiscriminate content takedowns."
-          },
-          {
-            "type": "bullet",
-            "text": "National security: Government powers to act on grounds such as sovereignty, security and public order should continue with appropriate safeguards."
-          },
-          {
-            "type": "bullet",
-            "text": "Platform accountability: Digital platforms should bear responsibilities comparable to those imposed on businesses operating in the physical world."
-          },
-          {
-            "type": "bullet",
-            "text": "Important example: The deletion of around 6.5 crore bot accounts in Tatkal ticket booking highlights the need to prioritise genuine human users over automated systems."
+            "text": "The result, as one security founder puts it, is that the hacker earns money, the buyer gets cheap AI and an unsuspecting enterprise pays the bill."
           },
           {
             "type": "subheading",
-            "text": "Way Forward -Towards a Citizen-Centric Digital Ecosystem"
+            "text": "How the Credentials Are Stolen"
           },
           {
             "type": "bullet",
-            "text": "Digital literacy: Promote cyber awareness among children, parents, senior citizens and vulnerable communities."
+            "text": "Infostealer malware collects passwords and other sensitive data from infected computers. The stolen credentials are packaged and sold on dark-web marketplaces. Global detections of such malware on PCs rose 59% between 2024 and 2025, and in 2026 it began to target API keys used by AI agents."
           },
           {
             "type": "bullet",
-            "text": "Technology-driven safety: Strengthen AI-based detection of deepfakes, scams and harmful content."
+            "text": "Poisoned software: In March 2026, attackers planted malicious code in LiteLLM, an AI gateway, to search for cloud and Kubernetes configuration files where API keys are often stored."
           },
           {
             "type": "bullet",
-            "text": "Institutional coordination: Improve cooperation among platforms, law enforcement agencies and regulatory institutions."
+            "text": "Non-human identities: Experts expect more attacks on API keys, OAuth tokens, cloud roles and AI agent credentials. These can carry broad permissions but often get less scrutiny than employee logins."
+          },
+          {
+            "type": "subheading",
+            "text": "Wider Risks"
           },
           {
             "type": "bullet",
-            "text": "Privacy by design: Integrate safety and privacy safeguards into digital platforms from the design stage."
+            "text": "Beyond surprise bills, unauthorised workloads can expose sensitive information, disrupt operations and use up computing capacity meant for legitimate users."
           },
           {
             "type": "bullet",
-            "text": "Proportionate regulation: Ensure transparency, accountability and independent oversight without compromising constitutional freedoms."
+            "text": "As India expands local AI infrastructure and subsidised computing programmes, such attacks could affect organisations that depend on predictable access to computing. This is a potential risk, and no breach of India's shared computing infrastructure has been documented."
+          },
+          {
+            "type": "subheading",
+            "text": "How Organisations Can Protect Themselves"
           },
           {
             "type": "bullet",
-            "text": "Participatory governance: Involve citizens, civil society, industry, academia and content creators in policymaking."
+            "text": "Watch API requests, token use, GPU utilisation and billing patterns. Sudden spikes in requests, a shift to expensive models, or usage that does not match application activity should trigger checks."
+          },
+          {
+            "type": "bullet",
+            "text": "Set spending limits and computing quotas."
+          },
+          {
+            "type": "bullet",
+            "text": "Use short-lived credentials with restricted permissions."
+          },
+          {
+            "type": "bullet",
+            "text": "Revoke unused or compromised keys, and scan public code repositories for exposed credentials."
+          },
+          {
+            "type": "bullet",
+            "text": "Limit access to AI servers, and keep an inventory of AI models, agent credentials and connected infrastructure."
+          }
+        ]
+      },
+      {
+        "topic": "India’s Maritime Self-Reliance: Shipping, Shipbuilding and Seafarer Challenges",
+        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/26112340/Indias-Maritime-Wake-Up-Call.jpg?v=1798264419",
+        "items": [
+          {
+            "type": "subheading",
+            "text": "India's Maritime Self-Reliance Latest News"
+          },
+          {
+            "type": "bullet",
+            "text": "Shipping made big news this year. The war in West Asia exposed structural deficiencies in Indian shipping, shaped in recent years by global market forces and brought the plight of Indian seafarers into sharp focus."
+          },
+          {
+            "type": "bullet",
+            "text": "About 15 Indian seafarers lost lives and more than 24 were injured in attacks on merchant ships in the Persian Gulf. War clouds continue to hang over the Strait of Hormuz, clouding the outlook for India's supplies of fuel and fertilizers from the Persian Gulf. These events exposed deep gaps in India's maritime capacity."
+          },
+          {
+            "type": "subheading",
+            "text": "The Shortage of Indian Tonnage"
+          },
+          {
+            "type": "bullet",
+            "text": "The shortage of Indian tonnage became painfully apparent when oil and gas had to be sourced from elsewhere at short notice following the outbreak of hostilities. Oil firms were forced to pay exorbitant charter rates for foreign-flagged tankers."
+          },
+          {
+            "type": "bullet",
+            "text": "The Indian-flagged fleet reached 1,609 ships with a combined 14.33 million gross tonne by mid-2026 — a 36% tonnage rise since 2015."
+          },
+          {
+            "type": "bullet",
+            "text": "Yet the numbers remain small on a global scale: India accounts for only 1.2% of global ship ownership , while less than 1% of the world's ships fly its flag. China and Hong Kong together account for 11% ."
+          },
+          {
+            "type": "bullet",
+            "text": "With globalisation, India had deprioritised building a large indigenous merchant fleet led by a national carrier — a decision now being reversed."
+          },
+          {
+            "type": "bullet",
+            "text": "India had built sufficient LPG-carrying capacity for routine Persian Gulf supplies but not for prolonged disruptions . Indian-flagged vessels are now transporting LPG over longer routes, including from the US, while foreign-flagged ships are also being chartered."
+          },
+          {
+            "type": "subheading",
+            "text": "Container Crisis and Domestic Manufacturing Push"
+          },
+          {
+            "type": "bullet",
+            "text": "Exporters faced container shortages, fewer mother vessels, and soaring freight rates."
+          },
+          {
+            "type": "bullet",
+            "text": "India made around 24,000 TEUs (container units) in FY24, compared to China's several million containers a year."
+          },
+          {
+            "type": "bullet",
+            "text": "The ₹10,000-crore container making scheme (2026-27 Budget) aims to raise local output tenfold. Its first product — a container built by DCM Shriram Group for Maersk — was unveiled on July 3."
+          },
+          {
+            "type": "bullet",
+            "text": "A challenge remains : Indian-made containers cost about 20% more than Chinese ones, which often arrive at ports already loaded, letting transport costs get absorbed into freight charges."
+          },
+          {
+            "type": "bullet",
+            "text": "In February, the Shipping Corporation of India, Container Corporation of India, and three port authorities signed an MoU to establish the Bharat Container Shipping Line — India's first national container carrier. Making it fully operational will require substantial groundwork."
+          },
+          {
+            "type": "subheading",
+            "text": "Shipbuilding and Ship Recycling"
+          },
+          {
+            "type": "bullet",
+            "text": "The ₹69,725-crore shipbuilding package has begun translating into real orders — 288 contracts worth ₹19,748 crore, covering 456 vessels, have received in-principle approval."
+          },
+          {
+            "type": "bullet",
+            "text": "Despite this, Indian shipyards accounted for just 0.5% of the global order book as of September 1 — showing how far India still needs to go."
+          },
+          {
+            "type": "bullet",
+            "text": "On a brighter note, India emerged as the world's largest ship recycler in 2025, with a 35.4% share."
+          },
+          {
+            "type": "bullet",
+            "text": "In December, EU member states backed including two yards at Alang-Sosiya, Gujarat, in the European List of approved recycling facilities — overriding objections from the European Parliament."
+          },
+          {
+            "type": "subheading",
+            "text": "Ports and Transhipment Weakness"
+          },
+          {
+            "type": "bullet",
+            "text": "Sagarmala 2.0 was unveiled recently, backed by ₹8,872.85 crore over 10 years, aiming to add about 160 MTPA port capacity by 2036."
+          },
+          {
+            "type": "bullet",
+            "text": "A major structural weakness: almost three-fourths of India's transhipment cargo is handled overseas, with Colombo alone accounting for about 45%."
+          },
+          {
+            "type": "bullet",
+            "text": "Vizhinjam, India's first deep-water transhipment port, began limited export-import operations in August — but volumes remain modest pending full connectivity to NH66."
+          },
+          {
+            "type": "subheading",
+            "text": "Insurance and Inland Waterways"
+          },
+          {
+            "type": "bullet",
+            "text": "As war-risk insurance premiums soared, the Bharat Maritime Insurance Pool was launched on May 12 with a capacity of ₹13,906.50 crore."
+          },
+          {
+            "type": "bullet",
+            "text": "However, uptake has been modest — by September 7, it had issued 3,000 cargo war-risk policies and 92 hull war-risk policies, but only three protection and indemnity (P&I) policies."
+          },
+          {
+            "type": "bullet",
+            "text": "Inland water transport showed strong growth — cargo volumes rose from 18 million tonne in 2013-14 to 146 million tonne in 2024-25."
+          },
+          {
+            "type": "bullet",
+            "text": "The 2026-27 Budget aims to double the combined share of inland waterways and coastal shipping from 6% to 12% by 2047."
+          },
+          {
+            "type": "bullet",
+            "text": "However, infrastructure remains a constraint. As experts note, most Indian rivers have limited draft in summer, with regular siltation and difficult dredging — factors that directly affect investment decisions in this space."
           },
           {
             "type": "subheading",
@@ -932,177 +958,165 @@
           },
           {
             "type": "bullet",
-            "text": "The proposed framework reflects a shift from Digital Inclusion → Digital Accountability → Digital Trust."
+            "text": "The West Asia conflict served as a sharp wake-up call, exposing how India's limited shipping tonnage, heavy reliance on foreign transhipment hubs, and underdeveloped domestic shipbuilding capacity can threaten energy and trade security during a crisis."
           },
           {
             "type": "bullet",
-            "text": "It provides constitutional linkages between - Article 21 (Right to life, dignity and privacy) Article 19(1)(a) [Freedom of speech and expression] Article 19(2) [Reasonable restrictions on freedom of speech] Article 39(f) [Protection of children against exploitation] Article 47 (State's duty to improve public health)"
-          },
-          {
-            "type": "bullet",
-            "text": "Article 21 (Right to life, dignity and privacy)"
-          },
-          {
-            "type": "bullet",
-            "text": "Article 19(1)(a) [Freedom of speech and expression]"
-          },
-          {
-            "type": "bullet",
-            "text": "Article 19(2) [Reasonable restrictions on freedom of speech]"
-          },
-          {
-            "type": "bullet",
-            "text": "Article 39(f) [Protection of children against exploitation]"
-          },
-          {
-            "type": "bullet",
-            "text": "Article 47 (State's duty to improve public health)"
-          },
-          {
-            "type": "bullet",
-            "text": "A Viksit Bharat requires not merely universal digital access but a safe, inclusive, accountable and rights-respecting digital ecosystem."
+            "text": "While recent initiatives — from the container-making scheme to Sagarmala 2.0 — show clear policy intent, India's modest share of the global order book confirms that building genuine maritime self-reliance will require sustained, long-term investment rather than crisis-driven responses."
           }
         ]
       },
       {
-        "topic": "India’s Dredging Sector Infrastructure Status: Benefits and Challenges",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/25163356/Indias-Dredging-Sector-Gets-Infrastructure-Status.jpg?v=1798196636",
+        "topic": "Lakshadweep Protests: Construction Curbs, Supply Disruptions and Land Rights",
+        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/26112343/Lakshadweep-Protests.jpg?v=1798264422",
         "items": [
           {
             "type": "subheading",
-            "text": "Dredging Sector Latest News"
+            "text": "Lakshadweep Protests Latest News"
           },
           {
             "type": "bullet",
-            "text": "NITI Aayog has pitched for infrastructure status for India's dredging sector, as the government seeks to strengthen its maritime ambitions and nautical cartography."
+            "text": "Lakshadweep residents are protesting against restrictions on bringing in construction materials, which they say have throttled the supply of essential commodities like fruits and vegetables to the island."
           },
           {
             "type": "bullet",
-            "text": "This move could shift dredging from a predominantly service-procurement model to an infrastructure-asset financing model ."
-          },
-          {
-            "type": "bullet",
-            "text": "It will hugely benefit the private sector, as more than 90% of the capital dredging undertaken over the past decade went to international companies operating through their Indian subsidiaries."
-          },
-          {
-            "type": "bullet",
-            "text": "The proposal raises a crucial question: who will actually gain the most from this policy shift?"
+            "text": "New town planning rules have curbed construction by private parties, which has led to curbs on construction materials, eventually leading to fewer supply-carrying vessels making trips to the island. A new land-use regulation has also sparked fears over land rights among the Scheduled Tribe population."
           },
           {
             "type": "subheading",
-            "text": "Why Dredging Matters for India's Maritime Ambitions"
+            "text": "Why Have Construction Curbs Hit Daily Supplies?"
           },
           {
             "type": "bullet",
-            "text": "Dredging is a foundational activity which enables development of deeper channels and berths, supports operational efficiency of ports, facilitates movement of larger vessels, and enhances navigability of inland waterways."
+            "text": "Lakshadweep depends on the mainland for all materials and daily provisions. Apart from passenger ships, which also carry cargo, scores of privately operated manchus (wooden vessels known as uru on the mainland) transport goods to the islands."
           },
           {
             "type": "bullet",
-            "text": "Becoming a maritime power requires more than building ships and ports; it demands the ability to build, maintain and operate the specialised vessels that keep maritime trade moving, calling for a stronger dredging industry."
+            "text": "These vessels operate mainly for eight months a year, after the southwest monsoon subsides."
           },
           {
             "type": "bullet",
-            "text": "Dredging work is of two types: Capital dredging : develops new channels, deepens/widens existing ones, constructs harbour basins, turning circles, berth pockets, and supports land reclamation for new port development. Maintenance dredging : preserves designed depths required for vessel movement and year-round port operations."
+            "text": "Here's the key economic link: construction materials typically account for 70-80% of a vessel's cargo, with essential items making up the rest."
           },
           {
             "type": "bullet",
-            "text": "Capital dredging : develops new channels, deepens/widens existing ones, constructs harbour basins, turning circles, berth pockets, and supports land reclamation for new port development."
+            "text": "Traders say it is financially unviable to operate vessels carrying only daily provisions — if they do, transport costs (and prices on the islands) would rise sharply."
           },
           {
             "type": "bullet",
-            "text": "Maintenance dredging : preserves designed depths required for vessel movement and year-round port operations."
+            "text": "Operators also say heavy construction materials in the cargo hold help stabilise the vessels during sailing — so removing them isn't just a cost issue, it's practical too."
           },
           {
             "type": "bullet",
-            "text": "India will require about 3,200 million cubic metres (MCM) of dredging between FY26 and FY35 — 1,200 MCM capital dredging and 2,000 MCM maintenance dredging — with overall annual demand set to increase nearly 1.8 times over the decade."
+            "text": "In short: restricting construction materials makes the entire shipping model unprofitable, cutting the number of vessels willing to make trips — and with fewer vessels, essential supplies become scarce and expensive."
           },
           {
             "type": "subheading",
-            "text": "Who Are the Key Players?"
+            "text": "What Is the Lakshadweep Town and Country Planning Regulation, 2026?"
           },
           {
             "type": "bullet",
-            "text": "India's dredging industry is no longer exclusively a government-sector activity. Key players include: DCI (Dredging Corporation of India) — the public sector pioneer, incorporated in 1976. Adani Ports and Special Economic Zone (APSEZ) — notable for its substantial captive dredging fleet. Knowledge Marine and Engineering Works (KMEW), Yogayatan Group, Viswa Samudra, Navayuga and smaller domestic operators. Foreign majors — DEME, Van Oord, Boskalis, and Jan De Nul — operating via Indian subsidiaries."
+            "text": "The construction curbs stem from the Lakshadweep Town and Country Planning and Development Regulation, 2026 , promulgated under Article 240 in July. Article 240 of the Constitution of India empowers the President of India to make regulations for the peace, progress, and good government of certain Union Territories (UTs)."
           },
           {
             "type": "bullet",
-            "text": "DCI (Dredging Corporation of India) — the public sector pioneer, incorporated in 1976."
+            "text": "Article 240 of the Constitution of India empowers the President of India to make regulations for the peace, progress, and good government of certain Union Territories (UTs)."
           },
           {
             "type": "bullet",
-            "text": "Adani Ports and Special Economic Zone (APSEZ) — notable for its substantial captive dredging fleet."
+            "text": "It provides a statutory framework for controlling land use, construction and development across the ecologically fragile islands."
           },
           {
             "type": "bullet",
-            "text": "Knowledge Marine and Engineering Works (KMEW), Yogayatan Group, Viswa Samudra, Navayuga and smaller domestic operators."
+            "text": "Key features: Empowers the administration to declare planning areas and prepare regional/master plans. Provides for carrying-capacity studies, land-use maps, and a land-use register."
           },
           {
             "type": "bullet",
-            "text": "Foreign majors — DEME, Van Oord, Boskalis, and Jan De Nul — operating via Indian subsidiaries."
+            "text": "Empowers the administration to declare planning areas and prepare regional/master plans."
           },
           {
             "type": "bullet",
-            "text": "Traditionally, DCI handled maintenance dredging for major ports, private operators maintained captive fleets, while technically demanding capital dredging projects went largely to international companies."
+            "text": "Provides for carrying-capacity studies, land-use maps, and a land-use register."
+          },
+          {
+            "type": "bullet",
+            "text": "Recently, the administration declared the entire territory (inhabited and uninhabited islands, excluding defence areas) a single planning area under this law."
+          },
+          {
+            "type": "bullet",
+            "text": "Stated objective : regulate construction keeping in mind the islands' environmental and infrastructural limits."
           },
           {
             "type": "subheading",
-            "text": "The Capacity Problem"
+            "text": "What Does the Administration Say?"
           },
           {
             "type": "bullet",
-            "text": "According to NITI Aayog, India's dredging fleet is heavily skewed towards smaller and medium-sized vessels — around 70% of trailing suction hopper dredgers (TSHDs) and 80% of cutter suction dredgers (CSDs) fall into these categories."
+            "text": "Officials insist there is no blanket ban — construction material transport is allowed, subject to approvals."
           },
           {
             "type": "bullet",
-            "text": "DCI's fleet has an average age of 25 years, with limited availability of large dredgers creating serious capacity constraints — even as India's Maritime Amrit Kaal Vision 2047 envisages increasing port capacity from over 2,700 million tonnes per annum (2025) to more than 10,000 million tonnes by 2047."
+            "text": "Permissions are granted after scrutiny of applications, cargo details, and island-wise requirements — citing internal security and regulatory compliance."
+          },
+          {
+            "type": "bullet",
+            "text": "On the ground, this translated to real disruption: 42 vessels were held at Beypore and Mangaluru ports over two weeks after new restrictions kicked in."
+          },
+          {
+            "type": "bullet",
+            "text": "Only 14 vessels carrying materials for government work were cleared between December 19-21; private cargo vessels were denied permission."
           },
           {
             "type": "subheading",
-            "text": "How Infrastructure Status Could Help"
+            "text": "Why Have Residents Gone to Court?"
           },
           {
             "type": "bullet",
-            "text": "The sector needs an estimated ₹11,500 crore in investment — an opportunity to create a domestic manufacturing and services ecosystem, generate skilled employment, retain more maritime expenditure within the country, and reduce dependence on foreign operators."
+            "text": "After the regulation was notified in July, the administration cancelled several building permits — including ones issued before the notification."
           },
           {
             "type": "bullet",
-            "text": "More than a government endorsement, infrastructure status provides access to a financing system specifically designed for capital-intensive projects."
+            "text": "Many affected residents, belonging to the Scheduled Tribe (ST) community, already held title deeds and possession certificates for their land, yet received stop-work notices."
           },
           {
             "type": "bullet",
-            "text": "By bringing eligible dredgers into the Finance Ministry's Harmonised Master List (HML) of infrastructure sub-sectors, the sector could access cheaper, long-term finance, higher borrowing capacity, and institutional/external commercial borrowings."
+            "text": "Aggrieved residents approached the Kerala High Court, challenging provisions on land pooling and reconstitution."
+          },
+          {
+            "type": "bullet",
+            "text": "Their core fears: ST land could be pooled, transferred, or vested in the planning authority without existing rights. Pooled land portions could be sold commercially, with occupants evicted without proper consent, impact assessment, compensation, or rehabilitation."
+          },
+          {
+            "type": "bullet",
+            "text": "ST land could be pooled, transferred, or vested in the planning authority without existing rights."
+          },
+          {
+            "type": "bullet",
+            "text": "Pooled land portions could be sold commercially, with occupants evicted without proper consent, impact assessment, compensation, or rehabilitation."
+          },
+          {
+            "type": "bullet",
+            "text": "The High Court ordered status quo on the matter, pending the Union government's response."
           },
           {
             "type": "subheading",
-            "text": "Government Programmes Driving This Push"
+            "text": "Why Is Land So Sensitive in Lakshadweep?"
           },
           {
             "type": "bullet",
-            "text": "Key initiatives shaping this transition include Sagarmala, Maritime India Vision 2030, Maritime Amrit Kaal Vision 2047, and the proposed Samudra Manthan initiative."
+            "text": "Lakshadweep has 36 islands , of which only 10 are inhabited ."
           },
           {
             "type": "bullet",
-            "text": "All these initiatives are aimed at turning India's coastline into an economic asset and its ports into global trade gateways."
-          },
-          {
-            "type": "subheading",
-            "text": "The Core Concern: Who Gains the Most?"
+            "text": "An overwhelming majority of the population holds ST status, with land ownership tied closely to livelihoods like fishing and coconut cultivation."
           },
           {
             "type": "bullet",
-            "text": "Will smaller Indian dredging companies get equal access to finance, or will benefits concentrate among large, well-capitalised players like Adani Ports and KMEW?"
+            "text": "The islands have a fragile coral ecosystem, limited land, and serious environmental constraints — making mainland supplies a genuine lifeline."
           },
           {
             "type": "bullet",
-            "text": "Will DCI receive comparable financial support to modernise its ageing fleet?"
-          },
-          {
-            "type": "bullet",
-            "text": "Will infrastructure status spur domestic manufacturing, or simply make it easier to import foreign dredgers?"
-          },
-          {
-            "type": "bullet",
-            "text": "The risk: a policy intended to bridge India's dredging deficit could lead to more dependence on a handful of well-capitalised players , rather than building broad-based indigenous capacity."
+            "text": "This isn't the first land dispute either: a similar controversy arose earlier over pandaram land (traditionally leased for coconut cultivation), which the UT administration tried to reclaim in 2024 — a move the Kerala High Court quashed in August 2026 ."
           },
           {
             "type": "subheading",
@@ -1110,351 +1124,11 @@
           },
           {
             "type": "bullet",
-            "text": "Giving infrastructure status to dredging is a necessary step for India's maritime goals. But real success won't come from investment announcements alone."
+            "text": "The Lakshadweep protests reveal how a well-intentioned planning regulation, aimed at protecting a fragile ecosystem, has inadvertently disrupted the island's fragile supply economy and reopened old anxieties over land rights."
           },
           {
             "type": "bullet",
-            "text": "It will depend on building indigenous technology, reviving DCI, and ensuring fair participation from private players."
-          },
-          {
-            "type": "bullet",
-            "text": "It will also depend on genuinely cutting India's reliance on foreign operators. Only then will the benefits of this move run as deep as the channels being dredged."
-          },
-          {
-            "type": "bullet",
-            "text": "Source: TH | PIB"
-          }
-        ]
-      },
-      {
-        "topic": "India’s Online Safety Plan: New Rules for Big Tech and Digital Platforms",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/25163406/Online-Safety-in-India-Balancing-Digital-Freedom-with-Platform-Accountability.jpg?v=1798196646",
-        "items": [
-          {
-            "type": "subheading",
-            "text": "India's Online Safety Plan Latest News"
-          },
-          {
-            "type": "bullet",
-            "text": "The government has launched a major online safety consultation. It wants to reshape rules for social media and other digital platforms."
-          },
-          {
-            "type": "bullet",
-            "text": "The consultation comes amid growing concerns over the proliferation of child sexual abuse material on social media platforms, the use of artificial intelligence (AI) to generate sexually explicit deepfakes of women, and rising instances of financial fraud, including digital arrest scams targeting senior citizens."
-          },
-          {
-            "type": "bullet",
-            "text": "The broad idea is to assess whether there is a need to overhaul the Information Technology Act, 2000."
-          },
-          {
-            "type": "subheading",
-            "text": "Key Proposals on the Table"
-          },
-          {
-            "type": "bullet",
-            "text": "Users may get the right to opt out of algorithmic content recommendations on social media."
-          },
-          {
-            "type": "bullet",
-            "text": "Platforms may have to periodically audit their algorithms."
-          },
-          {
-            "type": "bullet",
-            "text": "Platforms must investigate misinformation and clickbait."
-          },
-          {
-            "type": "bullet",
-            "text": "Certain harmful content must be taken down immediately."
-          },
-          {
-            "type": "bullet",
-            "text": "Offenders could face criminal proceedings."
-          },
-          {
-            "type": "bullet",
-            "text": "The government is also exploring whether VPN service providers should be required to register, and whether online communication services should be mandated to verify users and support interoperability."
-          },
-          {
-            "type": "bullet",
-            "text": "IT Minister Ashwini Vaishnaw said: Citizens must have a voice. Citizens must have a mechanism by which they can raise their voice, and online platforms must take responsibility for the services they are providing."
-          },
-          {
-            "type": "subheading",
-            "text": "Graded Response to Different Harms"
-          },
-          {
-            "type": "bullet",
-            "text": "The government has outlined different levels of intervention by online service providers (OSPs), depending on the nature of harm: Immediate takedown + criminal action : child sexual exploitation material, child grooming, non-consensual intimate imagery, sextortion, deepfakes, cyberstalking. Immediate takedown + account shutdown : digital arrest scams, with mandatory cooperation with law enforcement. Platform-led investigation first : cyber harassment, impersonation, clickbait, doxxing, and false or manipulated information. Clickbait has been clearly defined — as deceptive or misleading headlines, thumbnails, captions or descriptions meant to lure users into clicking. Spreading false information that threatens India's sovereignty, security, public order, public health, or foreign relations could attract criminal action under other laws."
-          },
-          {
-            "type": "bullet",
-            "text": "Immediate takedown + criminal action : child sexual exploitation material, child grooming, non-consensual intimate imagery, sextortion, deepfakes, cyberstalking."
-          },
-          {
-            "type": "bullet",
-            "text": "Immediate takedown + account shutdown : digital arrest scams, with mandatory cooperation with law enforcement."
-          },
-          {
-            "type": "bullet",
-            "text": "Platform-led investigation first : cyber harassment, impersonation, clickbait, doxxing, and false or manipulated information."
-          },
-          {
-            "type": "bullet",
-            "text": "Clickbait has been clearly defined — as deceptive or misleading headlines, thumbnails, captions or descriptions meant to lure users into clicking."
-          },
-          {
-            "type": "bullet",
-            "text": "Spreading false information that threatens India's sovereignty, security, public order, public health, or foreign relations could attract criminal action under other laws."
-          },
-          {
-            "type": "subheading",
-            "text": "Why Algorithms Are the Real Flashpoint"
-          },
-          {
-            "type": "bullet",
-            "text": "This is where Big Tech may feel the most pressure. Recommendation algorithms study user behaviour to build personalised feeds. Their goal is simple: keep users engaged for longer. More engagement means more ad revenue — the core business model of most platforms. Letting users opt out could directly hit this revenue engine."
-          },
-          {
-            "type": "bullet",
-            "text": "Recommendation algorithms study user behaviour to build personalised feeds."
-          },
-          {
-            "type": "bullet",
-            "text": "Their goal is simple: keep users engaged for longer."
-          },
-          {
-            "type": "bullet",
-            "text": "More engagement means more ad revenue — the core business model of most platforms."
-          },
-          {
-            "type": "bullet",
-            "text": "Letting users opt out could directly hit this revenue engine."
-          },
-          {
-            "type": "bullet",
-            "text": "Beyond opt-outs, platforms may also need to: Publish changes made to their algorithms. Audit algorithms periodically. Disclose paid recommendations. Ensure algorithms don't push content harmful to national integrity, public order, or self-harm."
-          },
-          {
-            "type": "bullet",
-            "text": "Publish changes made to their algorithms."
-          },
-          {
-            "type": "bullet",
-            "text": "Audit algorithms periodically."
-          },
-          {
-            "type": "bullet",
-            "text": "Disclose paid recommendations."
-          },
-          {
-            "type": "bullet",
-            "text": "Ensure algorithms don't push content harmful to national integrity, public order, or self-harm."
-          },
-          {
-            "type": "bullet",
-            "text": "The government has also proposed a mechanism to examine and regulate specific features, tools and functionalities offered by online platforms, based on the recommendations of an expert committee. This could cover things like bot accounts — platforms may need to disclose if accounts are bot-run and stop coordinated inauthentic behaviour."
-          },
-          {
-            "type": "bullet",
-            "text": "This could cover things like bot accounts — platforms may need to disclose if accounts are bot-run and stop coordinated inauthentic behaviour."
-          },
-          {
-            "type": "bullet",
-            "text": "AI-generated content is also in focus. Platforms must try to prevent unlawful synthetic content, label AI content clearly, and stop removal of such labels."
-          },
-          {
-            "type": "bullet",
-            "text": "These obligations aren't limited to social media — they also extend to app stores, OTT platforms, e-commerce sites, online ad services, and domain name providers."
-          },
-          {
-            "type": "subheading",
-            "text": "Special Protections for Children"
-          },
-          {
-            "type": "bullet",
-            "text": "Citing cyberbullying, addiction and psychological harm, the government wants platforms to: Avoid harmful design features aimed at children. Offer strong parental controls. Stop tracking children for targeted ads. Use age verification technology. Present terms of service in a child-friendly way."
-          },
-          {
-            "type": "bullet",
-            "text": "Avoid harmful design features aimed at children."
-          },
-          {
-            "type": "bullet",
-            "text": "Offer strong parental controls."
-          },
-          {
-            "type": "bullet",
-            "text": "Stop tracking children for targeted ads."
-          },
-          {
-            "type": "bullet",
-            "text": "Use age verification technology."
-          },
-          {
-            "type": "bullet",
-            "text": "Present terms of service in a child-friendly way."
-          },
-          {
-            "type": "bullet",
-            "text": "Platforms may also need to set up expert advisory teams — drawing from education, health, psychiatry, and law — to guide child safety policy."
-          },
-          {
-            "type": "subheading",
-            "text": "A New Grievance Redressal System"
-          },
-          {
-            "type": "bullet",
-            "text": "The government has proposed a three-tier complaint system: Platform level — first point of complaint. State level — if the platform fails to act (states may have multiple mechanisms). National level — the final escalation point."
-          },
-          {
-            "type": "bullet",
-            "text": "Platform level — first point of complaint."
-          },
-          {
-            "type": "bullet",
-            "text": "State level — if the platform fails to act (states may have multiple mechanisms)."
-          },
-          {
-            "type": "bullet",
-            "text": "National level — the final escalation point."
-          },
-          {
-            "type": "subheading",
-            "text": "Conclusion"
-          },
-          {
-            "type": "bullet",
-            "text": "India's online safety consultation signals a decisive shift — from light-touch regulation to deep platform accountability."
-          },
-          {
-            "type": "bullet",
-            "text": "By targeting the very algorithms that drive engagement and profit, the government is striking at the heart of Big Tech's business model."
-          },
-          {
-            "type": "bullet",
-            "text": "Whether this leads to safer digital spaces or triggers prolonged legal and industry pushback will depend on how the final framework balances citizen protection with platform innovation."
-          }
-        ]
-      },
-      {
-        "topic": "Madras High Court Ruling on Christian Job Quota – Explained",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/25163402/Madras-High-Court-Ruling-on-Christian-Job-Quota-Explained.jpg?v=1798196641",
-        "items": [
-          {
-            "type": "subheading",
-            "text": "Madras High Court Latest News"
-          },
-          {
-            "type": "bullet",
-            "text": "The Madras High Court has removed specified Christian communities and converts from Tamil Nadu's Backward Class and Most Backward Class lists for government job reservations."
-          },
-          {
-            "type": "subheading",
-            "text": "Background"
-          },
-          {
-            "type": "bullet",
-            "text": "Reservation in India rests on social and educational backwardness. Article 16(4) of the Constitution allows a state to reserve posts for \"any backward class of citizens\" that, in the state's opinion, is not adequately represented in state services."
-          },
-          {
-            "type": "bullet",
-            "text": "The courts have held that this requires evidence. A state has to show that a group is actually backward and under-represented before including it."
-          },
-          {
-            "type": "bullet",
-            "text": "Scheduled Caste (SC) status works differently. Under the Constitution (Scheduled Castes) Order, 1950, as amended, SC reservation is limited to eligible persons professing Hinduism, Sikhism or Buddhism. Islam and Christianity fall outside it."
-          },
-          {
-            "type": "bullet",
-            "text": "In Tamil Nadu, Dalits who converted to Christianity could not claim SC benefits. In 1972, the state recognised them as Backward Classes (BCs)."
-          },
-          {
-            "type": "bullet",
-            "text": "On 16 September 1975, the then state government extended BC status to their descendants, irrespective of the generation of conversion. The 1975 order was therefore an alternative to SC reservation, which Central law did not provide for Christians."
-          },
-          {
-            "type": "bullet",
-            "text": "The state's list for government jobs is set out in Schedule I of the Tamil Nadu Government Servants (Conditions of Service) Act, 2016."
-          },
-          {
-            "type": "subheading",
-            "text": "Madras High Court Ruling"
-          },
-          {
-            "type": "bullet",
-            "text": "On 22 nd December, a Division Bench of Justices G R Swaminathan and M D Sumathi removed specified Christian communities and converts from the state's BC and MBC lists for government job reservations."
-          },
-          {
-            "type": "bullet",
-            "text": "The affected groups include Dalit Christian converts and their descendants, Christian Nadars, Shanars, Gramanis, Paravars, members of certain fishing communities, and specified sections of Latin Catholics and the Church of South India."
-          },
-          {
-            "type": "bullet",
-            "text": "The Court held that their inclusion had not met the two requirements under Article 16(4): demonstrable backwardness and inadequate representation in government services."
-          },
-          {
-            "type": "bullet",
-            "text": "It found that the government had not carried out the empirical exercise needed to justify the inclusion, and it questioned later classifications based on the Ambasankar Commission's recommendations (1982-85)."
-          },
-          {
-            "type": "bullet",
-            "text": "In some cases, it noted contrary evidence. For example, the Backward Classes Commission had found Latin Catholic Vannars adequately represented in public services."
-          },
-          {
-            "type": "bullet",
-            "text": "The Court directed the Tamil Nadu Public Service Commission to issue a corrigendum, but protected appointments already made."
-          },
-          {
-            "type": "subheading",
-            "text": "What It Means in Practice"
-          },
-          {
-            "type": "bullet",
-            "text": "The 2011 Census recorded 44.18 lakh Christians in Tamil Nadu, or 6.12% of the population, with nearly 47% in Kanniyakumari district. The Tamil Nadu Bishops' Council's SC/ST Commission estimated this year that about 65% of the state's Christians are Dalits, which would be roughly 28.7 lakh people. Other covered communities fall outside this estimate."
-          },
-          {
-            "type": "bullet",
-            "text": "The immediate effect is on future state government recruitment. Affected candidates can compete in the open category but cannot claim reservation through the invalidated entries."
-          },
-          {
-            "type": "bullet",
-            "text": "The judgment does not expressly cancel educational reservation or existing appointments."
-          },
-          {
-            "type": "bullet",
-            "text": "It concerns Tamil Nadu's state list, not the Central OBC list. Under Article 342A , the Central and state OBC lists are independent, so eligible candidates can continue to claim Central OBC benefits, subject to the applicable conditions."
-          },
-          {
-            "type": "subheading",
-            "text": "The Wider Debate on Caste and Conversion"
-          },
-          {
-            "type": "bullet",
-            "text": "Conversions in southern India followed different patterns. The Paravars of the Tamil coast embraced Christianity under Portuguese patronage, seeking protection and commercial opportunities, and some became prosperous maritime trading communities."
-          },
-          {
-            "type": "bullet",
-            "text": "For Dalit agricultural labourers in colonial Tamil country, missionary links could offer leverage against landlords, access to education and a way to challenge hereditary servitude and indebtedness."
-          },
-          {
-            "type": "bullet",
-            "text": "A Dalit scholar describes such conversion as \"matharohanam\", or religious ascension, which for communities denied recognition as equal religious subjects was more than a change of allegiance."
-          },
-          {
-            "type": "bullet",
-            "text": "Historical records show that caste distinctions did not always disappear in the church. Some Protestant congregations in Travancore and Tirunelveli became identified with particular caste groups. In July 2025, Dalit Catholics in Kottapalayam, Tiruchirappalli district, protested against alleged exclusion from church festivities and separate burial grounds."
-          },
-          {
-            "type": "subheading",
-            "text": "Political and Legal Reactions"
-          },
-          {
-            "type": "bullet",
-            "text": "In 2023, the Tamil Nadu Assembly adopted a resolution seeking SC status for Dalit Christian converts."
-          },
-          {
-            "type": "bullet",
-            "text": "The Court's decision may be taken to the Supreme Court. Any appeal would test the evidence on which the classification was built."
+            "text": "With the matter now before the Kerala High Court, the case highlights the delicate balance required between environmental regulation, administrative control, and the constitutional protection of tribal land rights in India's smallest Union Territory."
           }
         ]
       }
