@@ -314,15 +314,22 @@
         const itemsHtml = (t.items || new Array()).map(sub => {
           if (sub.type === 'subheading') {
             return `
-              <div class="flex items-center gap-2 mt-4 mb-2">
+              <div class="flex items-center gap-2 mt-5 mb-2">
                 <span class="w-1 h-3.5 rounded-full ${accentColor}"></span>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 font-mono">${sub.text}</h3>
               </div>`;
           }
+          if (sub.type === 'subbullet') {
+            return `
+              <li class="group relative ml-6 pl-4 border-l border-dashed border-slate-700/70 hover:border-indigo-400/60 transition-colors py-0.5">
+                <span class="absolute -left-[3.5px] top-2.5 w-1.5 h-1.5 rounded-full border border-indigo-400/80 bg-slate-900"></span>
+                <p class="text-[13.5px] leading-relaxed text-slate-400">${highlightKeyFacts(sub.text)}</p>
+              </li>`;
+          }
           return `
             <li class="group relative pl-4 border-l border-slate-700/80 hover:border-indigo-500 transition-colors py-1">
-              <span class="absolute -left-[3px] top-2.5 w-1.5 h-1.5 rounded-full bg-slate-600 group-hover:bg-indigo-400 transition-colors"></span>
-              <p class="text-[14.5px] leading-relaxed text-slate-300">${highlightKeyFacts(sub.text)}</p>
+              <span class="absolute -left-[3px] top-2.5 w-1.5 h-1.5 rounded-full bg-slate-500 group-hover:bg-indigo-400 transition-colors"></span>
+              <p class="text-[14.5px] leading-relaxed text-slate-200">${highlightKeyFacts(sub.text)}</p>
             </li>`;
         }).join('');
 
