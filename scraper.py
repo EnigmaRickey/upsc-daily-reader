@@ -166,8 +166,24 @@ def scrape_section(section_cfg):
                     items.append(dict(type="subheading", text=text))
 
             elif tag.name in CONFIG.get("content_tags") and len(text) > 12:
-                if not items or items[-1].get("text") != text:
-                    items.append(dict(type="bullet", text=text))
+                # Detect nesting depth: <li> inside another <li> is a subbullet
+                is_subbullet = tag.name == "li" and bool(tag.find_parent("li"))
+                item_type = "subbullet" if is_subbullet else "bullet"
+
+                if items and items[-1].get("type") in ("bullet", "subbullet"):
+                    prev_text = items[-1].get("text", "")
+                    # Skip exact duplicate
+                    if prev_text == text:
+                        continue
+                    # Trim merged <p> block that already contains the <li> text
+                    if tag.name == "li" and text in prev_text:
+                        cleaned_intro = prev_text.split(text)[0].strip()
+                        if len(cleaned_intro) > 5:
+                            items[-1]["text"] = cleaned_intro
+                        else:
+                            items.pop()
+
+                items.append(dict(type=item_type, text=text))
 
     if current_topic and current_topic.get("items"):
         topics.append(current_topic)
