@@ -1,5 +1,5 @@
 {
-  "last_checked_ist": "29 Dec 2026, 08:31 AM IST",
+  "last_checked_ist": "29 Dec 2026, 11:31 AM IST",
   "prelims": {
     "date": "December 28, 2026",
     "source_url": "https://vajiramandravi.com/current-affairs/upsc-prelims-current-affairs/2026/12/28/",
@@ -803,20 +803,20 @@
     ]
   },
   "mains": {
-    "date": "December 28, 2026",
-    "source_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/2026/12/28/",
+    "date": "December 29, 2026",
+    "source_url": "https://vajiramandravi.com/current-affairs/upsc-mains-current-affairs/2026/12/29/",
     "topics": [
       {
-        "topic": "India’s Proposed Online Safety Framework – Explained",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/28110903/Online-Safety-Framework.webp?v=1798436342",
+        "topic": "National Highways Amendment Bill, 2026 – Explained",
+        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2025/03/national_highways_infra_trust_nhai_invit.jpg?v=2",
         "items": [
           {
             "type": "subheading",
-            "text": "Online Safety Framework Latest News"
+            "text": "National Highways Latest News"
           },
           {
             "type": "bullet",
-            "text": "The Ministry of Electronics and Information Technology has released a consultation paper proposing a new online safety framework that would let users opt out of algorithmic feeds and widen the duties of technology companies."
+            "text": "The National Highways (Amendment) Bill, 2026 was introduced in the Lok Sabha and sent to the Standing Committee for further discussion."
           },
           {
             "type": "subheading",
@@ -824,419 +824,115 @@
           },
           {
             "type": "bullet",
-            "text": "India's internet regulation rests mainly on the Information Technology (IT) Act, 2000 , and rules made under it. The Act was passed when the internet played a much smaller part in daily life."
+            "text": "Building a national highway needs land, which the government acquires from private owners under the National Highways Act, 1956 ."
           },
           {
             "type": "bullet",
-            "text": "It treats most platforms as intermediaries , which pass on or host content created by users. Under Section 79 , intermediaries are exempt from liability for third-party content as long as they follow the law. This protection is called safe harbour ."
+            "text": "Landowners are paid compensation, which is first decided by a government officer called the competent authority. If a landowner is unhappy with the amount, the existing law sends the dispute to arbitration , which is a private form of dispute resolution outside the regular courts."
           },
           {
             "type": "bullet",
-            "text": "Platforms today do much more than host content. They rank, recommend and promote it using algorithms, run advertising businesses and operate across messaging, commerce, AI and app distribution."
+            "text": "Disputes over compensation tend to be slow, and they delay projects. The National Highways Authority of India (NHAI) is among the departments facing the highest number of land arbitration cases."
           },
           {
             "type": "bullet",
-            "text": "The Ministry of Electronics and Information Technology (MeitY) holds that the 2000 Act is inadequate for present-day online harms."
-          },
-          {
-            "type": "bullet",
-            "text": "Its consultation paper proposes new measures that go beyond policing individual pieces of content."
+            "text": "The new Bill aims to ease land acquisition by setting fixed timelines, moving the process online and creating a dedicated body for appeals."
           },
           {
             "type": "subheading",
-            "text": "From Intermediaries to Online Service Providers"
+            "text": "Main Changes Proposed"
           },
           {
             "type": "bullet",
-            "text": "The paper uses the term online service providers (OSPs) in place of intermediaries. It would regulate how online services work, not just the hosting and transmission of third-party information."
-          },
-          {
-            "type": "bullet",
-            "text": "Social media companies, messaging apps, AI content generation services, app stores, e-commerce platforms, VPN providers and domain name registrars would all fall under the framework."
-          },
-          {
-            "type": "bullet",
-            "text": "OSPs would be asked to take responsibility for the wider social impact of their services and features, even when the services are free."
-          },
-          {
-            "type": "bullet",
-            "text": "Safe harbour would not be withdrawn. An OSP that meets its legal obligations would continue to enjoy the exemption from liability. The paper does not say whether Section 79 would be amended or how protection would apply across different categories of OSPs."
-          },
-          {
-            "type": "subheading",
-            "text": "Regulating Recommendation Algorithms"
-          },
-          {
-            "type": "bullet",
-            "text": "Platforms such as Instagram and YouTube have moved from chronological feeds to recommendation systems that predict what users will engage with. These systems underpin advertising-based business models because longer engagement creates more chances to show ads."
-          },
-          {
-            "type": "bullet",
-            "text": "User choice: Users could opt out of recommendations at any time and switch to a chronological feed. Recommendation services are defined to cover any non-chronological ranking, suggested accounts to follow and content the user has not expressly chosen."
-          },
-          {
-            "type": "bullet",
-            "text": "Transparency: Companies could be required to publicly disclose the source code of their recommendation systems and any significant changes, undergo independent audits, and reveal payments received for sponsored recommendations."
-          },
-          {
-            "type": "bullet",
-            "text": "Design limits: Algorithms could not be designed to encourage compulsive consumption of content, and they would be barred from amplifying unlawful content or content prejudicial to India's sovereignty, national security or public order."
-          },
-          {
-            "type": "subheading",
-            "text": "Complaints and Verified Accounts"
-          },
-          {
-            "type": "bullet",
-            "text": "Ordinary harms: Content from an unverified user could be removed immediately after a complaint. A verified user would be allowed to respond before the platform decides."
-          },
-          {
-            "type": "bullet",
-            "text": "Serious harms: For child sexual abuse material, digital arrest scams, sextortion, intimate images shared without consent and deepfakes, platforms must carry out a preliminary assessment and remove the content immediately, whether or not the user is verified."
-          },
-          {
-            "type": "bullet",
-            "text": "The paper also lists clickbait, doxxing, cyber harassment, impersonation and false information as harms needing regulatory intervention."
-          },
-          {
-            "type": "bullet",
-            "text": "Platforms could be required to enable voluntary user verification and give a verification mark. The paper does not say how verification would be done."
-          },
-          {
-            "type": "subheading",
-            "text": "Government Powers and Obligations"
-          },
-          {
-            "type": "bullet",
-            "text": "The Centre could disable access to individual content, entire accounts, services or platforms on grounds such as national security, public order, defamation and contempt of court, subject to safeguards and due process."
-          },
-          {
-            "type": "bullet",
-            "text": "An expert committee could recommend interventions on specific features and functionalities offered by technology companies."
+            "text": "A dedicated Appellate Authority"
           },
           {
             "type": "subbullet",
-            "text": "Messaging apps: They could be required to verify users, enable communication between competing services where technically feasible, and restrict how long users can edit messages after sending."
+            "text": "The Bill replaces the old arbitration system with an Appellate Authority to settle compensation disputes quickly."
           },
           {
             "type": "subbullet",
-            "text": "VPN providers: They would have to register."
+            "text": "The authority will be appointed by the central government."
+          },
+          {
+            "type": "bullet",
+            "text": "Fixed timelines"
           },
           {
             "type": "subbullet",
-            "text": "Data preservation: OSPs would preserve information in machine-readable formats and enable timely access for law enforcement agencies."
-          },
-          {
-            "type": "subheading",
-            "text": "Protecting Children"
-          },
-          {
-            "type": "bullet",
-            "text": "Restrictions on potentially harmful design features, a ban on tracking children for targeted advertising, age assurance mechanisms and adequate parental controls."
-          },
-          {
-            "type": "bullet",
-            "text": "Companies could be asked to form teams of Indian experts in fields such as psychiatry, education, health and culture to judge the suitability of content available to children."
-          },
-          {
-            "type": "subheading",
-            "text": "Online Safety Fund and Grievance Redressal"
-          },
-          {
-            "type": "bullet",
-            "text": "Fund: A dedicated Online Safety Fund would carry out online safety functions. It could be financed through government grants, levies, cess, penalties and contributions from technology companies, with an expert committee recommending each company's share based on the scale and nature of its operations."
-          },
-          {
-            "type": "bullet",
-            "text": "Complaints: A decentralised system would let dissatisfied users approach a state-level grievance redressal officer, escalate to a central authority and then go to a High Court."
-          },
-          {
-            "type": "bullet",
-            "text": "Source: IE | TH"
-          }
-        ]
-      },
-      {
-        "topic": "MLFF Tolling System in India: GPS Technology and Toll Evasion Prevention",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/28110855/MLFF-Tolling-System.webp?v=1798436334",
-        "items": [
-          {
-            "type": "subheading",
-            "text": "MLFF Tolling System Latest News"
-          },
-          {
-            "type": "bullet",
-            "text": "A multi-lane free flow (MLFF) tolling system is a barrier-free system that replaces traditional toll booths with overhead gantries equipped with satellite-based GPS technology, high-performance RFID FASTag readers and Automated Number Plate Recognition (ANPR) cameras."
-          },
-          {
-            "type": "bullet",
-            "text": "The government has adopted a phased roll-out on national highways with at least four lanes."
-          },
-          {
-            "type": "bullet",
-            "text": "Flagging a hurdle to implementation, Union Road Transport and Highways Minister Nitin Gadkari, in the Rajya Sabha, said some motorists hide or tamper with their registration plates to avoid paying tolls — with some even smearing cow dung on them before driving through."
-          },
-          {
-            "type": "subheading",
-            "text": "Why Was the MLFF System Introduced?"
-          },
-          {
-            "type": "bullet",
-            "text": "The MLFF tolling system is designed to cut queues, congestion, and travel time. It also aims at saving fuel, reducing emissions, and enabling smoother freight movement."
-          },
-          {
-            "type": "bullet",
-            "text": "The system was implemented to modernise highway tolling by minimising human intervention, improving transparency and collection efficiency, and curbing revenue leakage."
-          },
-          {
-            "type": "bullet",
-            "text": "The barrier-free setup would help reduce disputes at toll plazas, and estimated that preventing toll theft could generate an additional ₹15,000 crore for the National Highways Authority of India (NHAI)."
-          },
-          {
-            "type": "subheading",
-            "text": "How Does It Work?"
-          },
-          {
-            "type": "bullet",
-            "text": "Overhead gantries use RFID readers to scan FASTags and ANPR cameras to identify vehicles. This is supported by AI analytics and VAHAN records ."
-          },
-          {
-            "type": "bullet",
-            "text": "The toll is deducted automatically from the vehicle's linked FASTag account — drivers don't need to stop, slow down, or stay in a designated lane."
-          },
-          {
-            "type": "bullet",
-            "text": "Cars can pass through at 80 km/h while the fee is deducted automatically."
-          },
-          {
-            "type": "bullet",
-            "text": "If a FASTag is invalid or the fee cannot be collected, an e-notice is issued under Rule 14(2) of the National Highways Fee Rules, 2008."
-          },
-          {
-            "type": "subheading",
-            "text": "Where Are MLFF Plazas Operational?"
-          },
-          {
-            "type": "bullet",
-            "text": "India's first MLFF toll plaza began operating on May 1, 2026, at Choryasi , on the Surat-Bharuch stretch of NH-48 in Gujarat."
-          },
-          {
-            "type": "bullet",
-            "text": "It was subsequently introduced at:"
+            "text": "Compensation award: The amount should be awarded within nine months of declaring the land acquisition for a project."
           },
           {
             "type": "subbullet",
-            "text": "Mundka in Delhi"
+            "text": "Appeal: Landowners can appeal a compensation award within three months, and the Appellate Authority is expected to decide within six months."
           },
           {
             "type": "subbullet",
-            "text": "Daulatpura, Manoharpura, and Shahjahanpur in Rajasthan"
+            "text": "High Court: A landowner who is still dissatisfied can challenge the decision in the High Court within six months, with a possible six-month extension on valid grounds."
           },
           {
             "type": "subbullet",
-            "text": "Gharaunda in Haryana"
+            "text": "District and civil courts are barred from hearing these matters."
+          },
+          {
+            "type": "bullet",
+            "text": "Digital process and transparency"
           },
           {
             "type": "subbullet",
-            "text": "Paranur, Nemili, and Chennasamudram in Tamil Nadu (live from October 1, November 12, and November 21, 2026, respectively)"
+            "text": "The Bill gives statutory recognition to the BhoomiRashi Portal , through which notifications, notices and compensation details will be processed online."
+          },
+          {
+            "type": "subbullet",
+            "text": "Public notices must be published in two local newspapers and uploaded to the portal."
+          },
+          {
+            "type": "subbullet",
+            "text": "Landowners can take part in objection hearings through video conferencing."
+          },
+          {
+            "type": "subbullet",
+            "text": "Compensation will be sent directly to bank accounts through Aadhaar-based and direct electronic transfer systems."
+          },
+          {
+            "type": "bullet",
+            "text": "Oversight"
+          },
+          {
+            "type": "subbullet",
+            "text": "The Central government can appoint an officer senior in rank to the local competent authority to examine pending acquisition records and check their legality before final compensation amounts are fixed."
+          },
+          {
+            "type": "bullet",
+            "text": "Other provisions"
+          },
+          {
+            "type": "subbullet",
+            "text": "Clear provisions for acquiring land for wayside amenities , such as facilities along highways, and for other works related to the main highway."
+          },
+          {
+            "type": "subbullet",
+            "text": "Disputes over who owns the land, or over how compensation should be divided among several claimants, will go to local courts."
           },
           {
             "type": "subheading",
-            "text": "What Is the Government Doing to Curb Evasion?"
+            "text": "Transition Arrangements"
           },
           {
             "type": "bullet",
-            "text": "The government is using artificial intelligence and linking records with the VAHAN database to trace offending vehicles."
+            "text": "After the Bill is passed and notified, arbitration cases pending under the old system will move automatically to the new Appellate Authority."
           },
           {
             "type": "bullet",
-            "text": "NHAI is also deploying vehicle fingerprinting and coordinating with State authorities and enforcement agencies."
+            "text": "Ongoing court cases arising from challenges to older arbitration under the Arbitration and Conciliation Act, 1996 will go directly to the High Court."
           },
           {
             "type": "bullet",
-            "text": "At police check posts, including one at Haryana's Gharaunda, officers intercept violators and issue challans under the Motor Vehicles Act, 1988."
+            "text": "Next Steps"
           },
           {
-            "type": "bullet",
-            "text": "Authorities also send e-notices to recover unpaid fees, and applicable VAHAN services can be restricted if dues remain unsettled."
-          },
-          {
-            "type": "bullet",
-            "text": "Last month, the government announced a penalty of five times the toll fee for motorists who deliberately evade tolls by concealing/tampering with number plates or not affixing a FASTag . This penalty applies only when intent to evade is established."
-          },
-          {
-            "type": "subheading",
-            "text": "What Are the Results So Far?"
-          },
-          {
-            "type": "bullet",
-            "text": "A government press statement, in November 2026, reported that seven plazas recorded a combined 19.84% increase in net revenue compared to pre-MLFF baselines. Transaction volumes were higher, and collection costs were lower."
-          },
-          {
-            "type": "bullet",
-            "text": "Net revenue grew by ₹89.23 crore — from approximately ₹449.72 crore to ₹538.95 crore."
-          },
-          {
-            "type": "bullet",
-            "text": "Roughly 60% of the value of e-notices issued across plazas had been realised."
-          },
-          {
-            "type": "bullet",
-            "text": "At Choryasi, peak-hour waiting times dropped from one-two minutes to zero stopping, while net revenue climbed from ₹83.35 crore to ₹102.57 crore — a 23.06% increase."
-          },
-          {
-            "type": "subheading",
-            "text": "Conclusion"
-          },
-          {
-            "type": "bullet",
-            "text": "The MLFF system marks a significant shift from manual, stop-and-pay tolling to a technology-driven, barrier-free model that promises faster travel, higher transparency, and reduced revenue leakage."
-          },
-          {
-            "type": "bullet",
-            "text": "While early results from operational plazas show encouraging gains in both revenue and reduced wait times, persistent evasion tactics — like tampered number plates — highlight that the system's long-term success will depend on how effectively technology and enforcement work together to close these loopholes."
-          }
-        ]
-      },
-      {
-        "topic": "Pumped Hydro Storage in India: Energy Security and Environmental Concerns",
-        "image": "https://vajiramias.sgp1.cdn.digitaloceanspaces.com/wp/current-affairs/2026/12/28110906/Pumped-Hydro-Storage-in-India.webp?v=1798436345",
-        "items": [
-          {
-            "type": "subheading",
-            "text": "Pumped Hydro Storage in India Latest News"
-          },
-          {
-            "type": "bullet",
-            "text": "The recent controversy over the Adani Group's proposed pumped storage project in Tarali, Maharashtra, has renewed attention on pumped hydro storage plants (PHPs) and the environmental concerns surrounding their development."
-          },
-          {
-            "type": "bullet",
-            "text": "This comes as the government steps up its push for PHPs as a key solution to India's growing energy storage challenge, with the Central Electricity Authority (CEA) favouring pumped storage over battery energy storage systems (BESS) and proposing changes to environmental norms to speed up their development."
-          },
-          {
-            "type": "subheading",
-            "text": "Why Energy Storage Matters Now"
-          },
-          {
-            "type": "bullet",
-            "text": "The push comes from the need to balance an increasingly renewable-heavy power grid that struggles to meet electricity demand during evening peak hours, when solar generation falls."
-          },
-          {
-            "type": "bullet",
-            "text": "Energy storage is seen as the best solution — it can store excess renewable electricity during high generation periods and discharge it when demand rises but generation remains low."
-          },
-          {
-            "type": "bullet",
-            "text": "Among global storage technologies, PHPs and BESS are the most widely used."
-          },
-          {
-            "type": "subheading",
-            "text": "Why India Favours PHP Over Batteries"
-          },
-          {
-            "type": "bullet",
-            "text": "In India, power planners often favour PHPs over BESS partly because of the country's dependence on China for battery supplies , exposing it to supply-chain vulnerabilities."
-          },
-          {
-            "type": "bullet",
-            "text": "BESS stores electricity chemically — mainly through lithium-ion batteries (especially LFP batteries), valued for falling costs, high efficiency, and long life."
-          },
-          {
-            "type": "bullet",
-            "text": "PHP, by contrast, uses surplus electricity to pump water from a lower reservoir to a higher one. When demand peaks, this stored water is released downhill through turbines to generate power."
-          },
-          {
-            "type": "subheading",
-            "text": "Three Types of Pumped Storage Projects"
-          },
-          {
-            "type": "bullet",
-            "text": "On-stream : Both reservoirs are located on a river, stream, or nallah."
-          },
-          {
-            "type": "bullet",
-            "text": "Off-stream open-loop : One reservoir on a natural watercourse, the other away from it."
-          },
-          {
-            "type": "bullet",
-            "text": "Off-stream closed-loop : Neither reservoir is on a natural watercourse — both are situated away from perennial rivers/streams."
-          },
-          {
-            "type": "subheading",
-            "text": "Scale of India's PHP Push"
-          },
-          {
-            "type": "bullet",
-            "text": "The Tarali project is the third PHP that Adani Group's clean energy arm is executing, alongside two in Andhra Pradesh (Chitravathi and Gandikota)."
-          },
-          {
-            "type": "bullet",
-            "text": "These are part of a larger pipeline of 11 PHP projects , with a combined installed capacity of 15,870 MW , under construction across Tamil Nadu, Andhra Pradesh, Karnataka, Maharashtra, and Madhya Pradesh — expected operational between 2027 and 2029."
-          },
-          {
-            "type": "bullet",
-            "text": "These will add to India's existing pumped storage capacity of 7.43 GW ."
-          },
-          {
-            "type": "bullet",
-            "text": "At a recent conference of state power ministers, states agreed to expand energy storage capacity 15-fold, prioritising battery and pumped storage projects."
-          },
-          {
-            "type": "bullet",
-            "text": "The government also announced a viability gap funding scheme worth ₹17,500 crore (2026-27 to 2030-31), aiming to promote 30 GWh of BESS, 60 GWh of PHP, and 2 GWh of emerging technologies."
-          },
-          {
-            "type": "bullet",
-            "text": "The CEA's roadmap targets 100 GW of hydro pumped storage capacity by 2035-36."
-          },
-          {
-            "type": "subheading",
-            "text": "The Environmental Clearance Hurdle"
-          },
-          {
-            "type": "bullet",
-            "text": "The CEA has flagged environmental and forest-related clearances as a key reason behind the slow pace of PHP development in India."
-          },
-          {
-            "type": "bullet",
-            "text": "Currently, PHPs are treated at par with conventional hydro projects for clearance purposes — making the process cumbersome."
-          },
-          {
-            "type": "bullet",
-            "text": "The CEA argues PHPs built on existing reservoirs or off-river locations have significantly lower environmental impact than conventional hydropower, and don't cause major displacement, requiring minimal rehabilitation."
-          },
-          {
-            "type": "subheading",
-            "text": "Proposal to Ease Green Norms"
-          },
-          {
-            "type": "bullet",
-            "text": "The CEA has recommended allowing PHPs within eco-sensitive zones (ESZs) and up to a 10-km aerial distance from protected areas where ESZs haven't been formally notified."
-          },
-          {
-            "type": "bullet",
-            "text": "It has also called for a differentiated regulatory framework for renewable energy projects and relaxed conditions for the Western Ghats."
-          },
-          {
-            "type": "bullet",
-            "text": "Currently, PHPs and hydropower projects are prohibited within ESZs and the default 10-km buffer around protected areas — so this would mark a significant policy shift ."
-          },
-          {
-            "type": "bullet",
-            "text": "This proposal comes amid local protests against PHPs in Tamil Nadu, Karnataka, Rajasthan, and Maharashtra's Western Ghats, where communities and activists have flagged risks to forests, fragile ecosystems, and endangered wildlife."
-          },
-          {
-            "type": "subheading",
-            "text": "Conclusion"
-          },
-          {
-            "type": "bullet",
-            "text": "India's aggressive push for pumped hydro storage reflects a pragmatic trade-off — reducing dependence on Chinese battery supply chains while meeting the storage needs of a renewable-heavy grid."
-          },
-          {
-            "type": "bullet",
-            "text": "Yet easing environmental and forest clearance norms, especially within eco-sensitive zones, risks reopening old tensions between development imperatives and ecological preservation, making the balance between energy security and environmental protection the central challenge going forward."
+            "type": "subbullet",
+            "text": "The Bill has been referred to the Standing Committee, which will examine it and may recommend changes before it returns to Parliament for passage."
           }
         ]
       }
